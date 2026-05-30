@@ -1,0 +1,8 @@
+model_id,model_label,n_observations,n_events,n_dates,n_districts,n_clusters,r_squared_adj,collinear_dropped,specification,standard_error_method
+1_full_sample,Model 1 — Full Sample (Baseline),4587,6,347,11,347,0.918192,"['my_2018-12', 'my_2020-11', 'my_2021-10']",3_bin_aqi_date_clustered,date_clustered
+2_exclude_2020,Model 2 — Exclude All 2020 Observations,3179,4,264,11,264,0.924839,"['my_2018-12', 'my_2021-10']",3_bin_aqi_date_clustered,HC1_fallback
+3_exclude_sept_oct_2020_events,Model 3 — Exclude Sept–Oct 2020 Events Only,3179,4,264,11,264,0.924839,"['my_2018-12', 'my_2021-10']",3_bin_aqi_date_clustered,HC1_fallback
+4_pre_covid_2017_2018,Model 4 — Pre-COVID Sample (2017–2018 Events),2222,3,177,11,177,0.923501,['my_2018-12'],3_bin_aqi_date_clustered,HC1_fallback
+5a_loo_exclude_orange_sky,Model 5a — LOO: Exclude Sep 2020 Orange Sky,3861,5,326,11,326,0.921192,"['my_2018-12', 'my_2020-11', 'my_2021-10']",3_bin_aqi_date_clustered,HC1_fallback
+5b_loo_exclude_reburn,Model 5b — LOO: Exclude Oct 2020 Re-burn Smoke,3905,5,330,11,330,0.921229,"['my_2018-12', 'my_2020-10', 'my_2021-10']",3_bin_aqi_date_clustered,HC1_fallback
+5c_loo_exclude_camp_fire,Model 5c — LOO: Exclude Nov 2018 Camp Fire,3762,5,272,11,272,0.914334,"['my_2020-11', 'my_2021-10']",3_bin_aqi_date_clustered,HC1_fallback

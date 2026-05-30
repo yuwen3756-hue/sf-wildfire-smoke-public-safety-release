@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web AI Discussion Brief: SF CAD, DV Measurement, and 2020 Wildfire Smoke</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --line: #d5d8dc;
+      --blue: #1f618d;
+      --red: #b03a2e;
+      --green: #1e8449;
+      --bg: #fbfcfc;
+      --panel: #ffffff;
+      --soft: #eef5fb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 22px 56px;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+    h2 {
+      margin: 34px 0 12px;
+      font-size: 23px;
+      line-height: 1.2;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+    }
+    .meta {
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 4px 18px;
+      margin-top: 12px;
+    }
+    .callout {
+      background: var(--soft);
+      border-left: 5px solid var(--blue);
+      padding: 16px 18px;
+      margin: 20px 0;
+      font-size: 18px;
+    }
+    .status {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: #eaf7ee;
+      color: var(--green);
+      font-weight: 700;
+      border: 1px solid #bfe5ca;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+    .metric {
+      color: var(--blue);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    .label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 20px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+    th, td {
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 12px;
+      vertical-align: top;
+    }
+    th {
+      background: #f4f6f7;
+      font-weight: 700;
+    }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; }
+    code {
+      background: #f2f3f4;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 18px;
+      align-items: start;
+    }
+    figure {
+      margin: 16px 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+    figcaption {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+    .warning {
+      border-left-color: var(--red);
+      background: #fff1ef;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Web AI Discussion Brief: SF CAD, DV Measurement, and 2020 Wildfire Smoke</h1>
+    <div class="meta">
+      <div>Generated: 2026-05-21</div>
+      <div>Location: San Francisco, California</div>
+      <div>Event window: 2020-09-10 to 2020-09-14</div>
+      <div>Gate status: <span class="status">pass_real_pattern</span></div>
+    </div>
+  </header>
+
+  <section class="callout">
+    The September 2020 wildfire-smoke episode appears to be a real observed-call
+    pattern rather than a data-construction artifact. It should be discussed as
+    a reporting and observability result, not as evidence about true domestic
+    violence incidence.
+  </section>
+
+  <h2>Data Sources</h2>
+  <ul>
+    <li>San Francisco Law Enforcement Dispatched Calls for Service - Closed, Socrata ID <code>2zdj-bwza</code>.</li>
+    <li>EPA AirData daily AQI by county, merged at daily San Francisco County level.</li>
+    <li>NOAA SFO Airport daily weather summaries, station <code>USW00023234</code>.</li>
+  </ul>
+
+  <h2>Key Audit Facts</h2>
+  <div class="grid">
+    <div class="card"><div class="metric">128,437</div><div class="label">SF CAD rows in 2020 event window</div></div>
+    <div class="card"><div class="metric">76</div><div class="label">continuous panel days</div></div>
+    <div class="card"><div class="metric">100%</div><div class="label">AQI merge rate</div></div>
+    <div class="card"><div class="metric">223</div><div class="label">maximum AQI</div></div>
+    <div class="card"><div class="metric">8</div><div class="label">PM2.5 unhealthy days</div></div>
+    <div class="card"><div class="metric">1,208</div><div class="label">combined DV calls</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Diagnostic</th><th class="num">Value</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Notes nonmissing rate</td><td class="num">21.3%</td></tr>
+      <tr><td>Notes redacted rate</td><td class="num">2.8%</td></tr>
+      <tr><td>Structured DV calls</td><td class="num">1,040</td></tr>
+      <tr><td>Notes DV calls</td><td class="num">168</td></tr>
+      <tr><td>Direct DV calls</td><td class="num">1,041</td></tr>
+      <tr><td>RO-related calls</td><td class="num">167</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Main Event-Window Pattern</h2>
+  <table>
+    <thead>
+      <tr><th>Period</th><th class="num">Mean combined DV calls</th><th class="num">Mean total CAD calls</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Pre-event</td><td class="num">15.35</td><td class="num">1,675.38</td></tr>
+      <tr><td>Smoke event</td><td class="num">14.40</td><td class="num">1,613.00</td></tr>
+      <tr><td>Post-event</td><td class="num">16.84</td><td class="num">1,721.19</td></tr>
+    </tbody>
+  </table>
+  <p>
+    The event window shows a modest drop in reported combined DV calls and total
+    CAD calls, followed by a post-event rebound. This is more naturally
+    discussed as an observed emergency-reporting pattern than as a direct
+    violence pattern.
+  </p>
+
+  <div class="two-col">
+    <figure>
+      <img src="../../experiments/sf_2020-08-01_2020-10-15_smoke_data_integrity_gate/plots/sf_2020_smoke_integrity_diagnostics.png" alt="SF 2020 smoke integrity diagnostics plot">
+      <figcaption>Integrity diagnostics around the September 2020 smoke window.</figcaption>
+    </figure>
+    <figure>
+      <img src="../../experiments/sf_2020-08-01_2020-10-15_smoke_data_integrity_gate/plots/sf_placebos_labor_day_comparison.png" alt="Labor Day placebo comparison plot">
+      <figcaption>Labor Day placebo comparisons across available control years.</figcaption>
+    </figure>
+  </div>
+
+  <h2>Why This Is Not Just A Pipeline Artifact</h2>
+  <p>The data-integrity gate passed 19 checks with zero warnings:</p>
+  <ul>
+    <li>source references, manifests, hashes, and row counts are recorded;</li>
+    <li>daily dates are continuous and timestamp fields are complete;</li>
+    <li>duplicate CAD identifiers and timezone parsing do not explain the pattern;</li>
+    <li>subcategory counts and DV shares are mathematically valid;</li>
+    <li>RO-related outcomes are separated from direct DV outcomes;</li>
+    <li>NOAA weather exposure fields are merged and support the exposure timing;</li>
+    <li>negative controls do not indicate a general reporting blackout;</li>
+    <li>Labor Day placebo years are present and clean;</li>
+    <li>memo narrative claims are verified against saved CSV outputs.</li>
+  </ul>
+
+  <h2>Interpretation Boundary</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Use this language</h3>
+      <ul>
+        <li>reported calls</li>
+        <li>observed calls</li>
+        <li>emergency reporting</li>
+        <li>observability</li>
+        <li>measurement</li>
+        <li>descriptive event-window pattern</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Avoid this language</h3>
+      <ul>
+        <li>smoke caused domestic violence to rise or fall</li>
+        <li>true domestic violence incidence changed</li>
+        <li>causal effect</li>
+        <li>clean treatment effect</li>
+      </ul>
+    </div>
+  </div>
+
+  <section class="callout warning">
+    The strongest current framing is that wildfire smoke and visible
+    environmental disaster conditions may change the observability of domestic
+    violence in public 911/CAD data. This remains descriptive until a stronger
+    research design is built.
+  </section>
+
+  <h2>Questions For ChatGPT, Gemini, Or Other Web AIs</h2>
+  <ol>
+    <li>What mechanisms could explain a smoke-period reduction in observed 911/CAD calls without implying a reduction in true underlying harm?</li>
+    <li>How should a paper distinguish reporting suppression, mobility reduction, emergency-service triage, and delayed help-seeking?</li>
+    <li>What negative-control outcomes should be added beyond traffic, theft, alarms, noise, suspicious person, welfare, and officer-initiated calls?</li>
+    <li>How should RO-related calls be modeled separately from direct DV calls?</li>
+    <li>What exposure upgrades are most valuable: hourly monitor PM2.5, smoke plume polygons, visibility, wind, neighborhood exposure, or indoor air conditioning proxies?</li>
+    <li>What design would best compare visible wildfire smoke to less visible high-pollution days?</li>
+    <li>How should COVID-era confounding be handled for September 2020?</li>
+    <li>What alternative cities or datasets could replicate this observability mechanism?</li>
+  </ol>
+
+  <h2>Suggested Next Empirical Step</h2>
+  <p>
+    Build a multi-year and potentially multi-city panel that separates visible
+    wildfire-smoke days, high-PM2.5 but less visually salient days, normal
+    post-Labor-Day comparison windows, total reporting volume, DV share, direct
+    DV, RO/legal-protection calls, severe-call markers, and negative-control
+    categories.
+  </p>
+
+  <footer>
+    Aggregate-only brief. No raw CAD notes are included. Source outputs are in
+    <code>pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_smoke_data_integrity_gate/</code>.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+window,start_date,end_date,n_days,mean_police_reported_calls,mean_ems_reported_calls,mean_medical_respiratory_ems_reported_calls,mean_ems_unit_response_rows,mean_medical_respiratory_unit_response_rows
+pre_event,2020-08-01,2020-09-09,40,1675.375,378.85,319.35,772.0,612.65
+event_window,2020-09-10,2020-09-14,5,1613.0,348.0,299.4,708.8,579.2
+post_event,2020-09-15,2020-10-15,31,1721.1935483870968,384.2258064516129,327.3225806451613,779.7096774193549,629.1290322580645

@@ -1,0 +1,40 @@
+outcome,outcome_label,specification,variable,variable_label,coefficient,std_error,t_statistic,p_value,ci_95_lower,ci_95_upper,significant_05,significant_01,n_observations,r_squared_adj,n_clusters
+total_calls,Total CAD Calls,pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),1.734208,2.672244,0.649,0.516788,-3.521678,6.990094,False,False,4587,0.918192,347
+total_calls,Total CAD Calls,pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-7.362886,3.007251,-2.4484,0.014846,-13.277679,-1.448093,True,False,4587,0.918192,347
+total_calls,Total CAD Calls,pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-9.355795,3.380988,-2.7672,0.005958,-16.00567,-2.705919,True,True,4587,0.918192,347
+high_discretion_calls,High-Discretion Calls,pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),0.459567,1.079882,0.4256,0.670685,-1.664392,2.583527,False,False,4587,0.873237,347
+high_discretion_calls,High-Discretion Calls,pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-1.089253,0.811844,-1.3417,0.180573,-2.686023,0.507518,False,False,4587,0.873237,347
+high_discretion_calls,High-Discretion Calls,pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-1.39769,0.796526,-1.7547,0.08019,-2.964331,0.168952,False,False,4587,0.873237,347
+high_discretion_share,High-Discretion Call Share,pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),0.000449,0.005699,0.0789,0.937184,-0.010759,0.011658,False,False,4587,0.542316,347
+high_discretion_share,High-Discretion Call Share,pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),0.000385,0.003863,0.0997,0.920642,-0.007213,0.007983,False,False,4587,0.542316,347
+high_discretion_share,High-Discretion Call Share,pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-0.002396,0.0067,-0.3576,0.720883,-0.015575,0.010783,False,False,4587,0.542316,347
+onview_calls,On-View Initiated Calls,pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),-0.712607,2.23461,-0.3189,0.749998,-5.107736,3.682521,False,False,4587,0.797759,347
+onview_calls,On-View Initiated Calls,pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-0.469147,2.171446,-0.2161,0.829074,-4.740043,3.801749,False,False,4587,0.797759,347
+onview_calls,On-View Initiated Calls,pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),0.884641,2.805484,0.3153,0.752705,-4.633308,6.402589,False,False,4587,0.797759,347
+onview_rate,On-View Flag Rate,pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),-0.004909,0.009059,-0.5419,0.588252,-0.022727,0.012909,False,False,4587,0.554152,347
+onview_rate,On-View Flag Rate,pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),0.025983,0.012116,2.1446,0.032678,0.002154,0.049813,True,False,4587,0.554152,347
+onview_rate,On-View Flag Rate,pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),0.041564,0.016562,2.5096,0.012542,0.00899,0.074139,True,False,4587,0.554152,347
+unclassifiable_calls,Unclassifiable Calls,pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),1.303305,2.321744,0.5613,0.574924,-3.263203,5.869813,False,False,4587,0.846057,347
+unclassifiable_calls,Unclassifiable Calls,pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-4.458944,2.438426,-1.8286,0.068318,-9.254947,0.33706,False,False,4587,0.846057,347
+unclassifiable_calls,Unclassifiable Calls,pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-7.746257,2.500262,-3.0982,0.002107,-12.663882,-2.828632,True,True,4587,0.846057,347
+unclassifiable_rate,Unclassifiable Call Rate,pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),0.00474,0.007168,0.6612,0.508894,-0.009358,0.018838,False,False,4587,0.410815,347
+unclassifiable_rate,Unclassifiable Call Rate,pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),0.00156,0.006718,0.2322,0.816492,-0.011653,0.014773,False,False,4587,0.410815,347
+unclassifiable_rate,Unclassifiable Call Rate,pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-0.015963,0.00528,-3.0233,0.002687,-0.026347,-0.005578,True,True,4587,0.410815,347
+recd_to_disp_median,Median Rec'd-to-Dispatch Delay (min),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),-0.420817,0.365979,-1.1498,0.251005,-1.14064,0.299007,False,False,4587,0.463516,347
+recd_to_disp_median,Median Rec'd-to-Dispatch Delay (min),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-1.23829,0.512962,-2.414,0.016297,-2.247207,-0.229374,True,False,4587,0.463516,347
+recd_to_disp_median,Median Rec'd-to-Dispatch Delay (min),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-1.975546,0.491461,-4.0197,7.2e-05,-2.942173,-1.008919,True,True,4587,0.463516,347
+recd_to_disp_winsor,Winsorized Rec'd-to-Dispatch Delay (min),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),-1.568618,2.183623,-0.7184,0.473023,-5.863464,2.726227,False,False,4587,0.546123,347
+recd_to_disp_winsor,Winsorized Rec'd-to-Dispatch Delay (min),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-3.193531,2.532126,-1.2612,0.208084,-8.173828,1.786765,False,False,4587,0.546123,347
+recd_to_disp_winsor,Winsorized Rec'd-to-Dispatch Delay (min),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-7.85196,3.344764,-2.3475,0.019461,-14.430587,-1.273332,True,False,4587,0.546123,347
+disp_to_onscene_median,Median Dispatch-to-On-Scene Delay (min),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),-0.050358,0.174413,-0.2887,0.772962,-0.393402,0.292685,False,False,4587,0.539642,347
+disp_to_onscene_median,Median Dispatch-to-On-Scene Delay (min),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-0.449675,0.19292,-2.3309,0.020333,-0.829119,-0.070231,True,False,4587,0.539642,347
+disp_to_onscene_median,Median Dispatch-to-On-Scene Delay (min),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-0.624384,0.337839,-1.8482,0.065431,-1.288861,0.040092,False,False,4587,0.539642,347
+disp_to_onscene_winsor,Winsorized Dispatch-to-On-Scene Delay (min),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),-0.221775,0.169239,-1.3104,0.190921,-0.554641,0.111091,False,False,4587,0.526413,347
+disp_to_onscene_winsor,Winsorized Dispatch-to-On-Scene Delay (min),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-0.266253,0.235392,-1.1311,0.258796,-0.729233,0.196727,False,False,4587,0.526413,347
+disp_to_onscene_winsor,Winsorized Dispatch-to-On-Scene Delay (min),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-0.375787,0.269544,-1.3942,0.164165,-0.905938,0.154365,False,False,4587,0.526413,347
+recd_to_close_median,Median Rec'd-to-Close Duration (min),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),-0.542923,1.135229,-0.4782,0.632775,-2.775741,1.689895,False,False,4587,0.496892,347
+recd_to_close_median,Median Rec'd-to-Close Duration (min),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-1.073764,1.287755,-0.8338,0.404954,-3.606578,1.459049,False,False,4587,0.496892,347
+recd_to_close_median,Median Rec'd-to-Close Duration (min),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-3.821572,1.466755,-2.6055,0.009571,-6.70645,-0.936694,True,True,4587,0.496892,347
+recd_to_close_winsor,Winsorized Rec'd-to-Close Duration (min),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),1.537253,3.586729,0.4286,0.668485,-5.517283,8.59179,False,False,4587,0.501495,347
+recd_to_close_winsor,Winsorized Rec'd-to-Close Duration (min),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),-3.838468,2.954111,-1.2994,0.194684,-9.648744,1.971807,False,False,4587,0.501495,347
+recd_to_close_winsor,Winsorized Rec'd-to-Close Duration (min),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),-8.720631,4.758188,-1.8328,0.067697,-18.079245,0.637982,False,False,4587,0.501495,347

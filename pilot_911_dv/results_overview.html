@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>911 DV Pilot Results Overview</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5d6875;
+      --line: #d9e0e7;
+      --bg: #f7f8fa;
+      --panel: #ffffff;
+      --blue: #2457a6;
+      --green: #28724f;
+      --amber: #a46418;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Segoe UI, Arial, sans-serif;
+      line-height: 1.45;
+    }
+    header {
+      background: #182536;
+      color: white;
+      padding: 34px 42px 30px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0;
+      font-weight: 700;
+    }
+    header p {
+      margin: 0;
+      max-width: 980px;
+      color: #dce5ef;
+      font-size: 16px;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 22px 44px;
+    }
+    .status, .grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    section, .metric, figure {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      letter-spacing: 0;
+    }
+    .badge {
+      display: inline-flex;
+      min-height: 30px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 650;
+      font-size: 13px;
+      background: #e8f4ee;
+      color: var(--green);
+      border: 1px solid #c7e4d5;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .metric {
+      min-height: 96px;
+      padding: 15px;
+    }
+    .metric .value {
+      display: block;
+      font-size: 26px;
+      font-weight: 750;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    .metric .label {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 650;
+      background: #fbfcfd;
+    }
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin: 7px 0; }
+    figure {
+      margin: 16px 0;
+      padding: 12px;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    figcaption {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .ok { color: var(--green); font-weight: 700; }
+    .caution { color: var(--amber); font-weight: 700; }
+    @media (max-width: 820px) {
+      header { padding: 28px 20px; }
+      .status, .grid, .metrics { grid-template-columns: 1fr; }
+      .metric { min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Public 911/CAD Domestic Violence Pilot</h1>
+    <p>First-pass audit view of the San Francisco text-measurement pilot and daily AQI merge. This page summarizes what worked, what the data show, and what still needs caution.</p>
+  </header>
+  <main>
+    <div class="status">
+      <section>
+        <h2>Coordinator Verdict</h2>
+        <p><span class="badge">Pass with caveats</span></p>
+        <p>The pipeline runs, all contract tests pass, the output auditor reports zero warnings, and the public processed file drops raw note columns. The main research caveat is that the San Francisco sample is the first 100,000 calls of 2024, covering only January 1 to March 4.</p>
+      </section>
+      <section>
+        <h2>Validation Snapshot</h2>
+        <table>
+          <tr><th>Check</th><th>Status</th></tr>
+          <tr><td>Pytest contract suite</td><td class="ok">15 passed</td></tr>
+          <tr><td>Output auditor</td><td class="ok">0 warnings</td></tr>
+          <tr><td>Raw notes in processed classified CSV</td><td class="ok">Dropped</td></tr>
+          <tr><td>Sampling representativeness</td><td class="caution">Limited</td></tr>
+        </table>
+      </section>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><span class="value">100,000</span><span class="label">San Francisco calls processed</span></div>
+      <div class="metric"><span class="value">64</span><span class="label">Continuous daily panel days</span></div>
+      <div class="metric"><span class="value">17.45%</span><span class="label">Records with non-missing notes</span></div>
+      <div class="metric"><span class="value">100%</span><span class="label">AQI merge rate</span></div>
+    </div>
+
+    <section>
+      <h2>Core Measurement Result</h2>
+      <table>
+        <tr><th>Metric</th><th>Value</th><th>Interpretation</th></tr>
+        <tr><td>Structured DV calls</td><td>865</td><td>Calls coded with a structured DV suffix.</td></tr>
+        <tr><td>Notes-based DV calls</td><td>106</td><td>Additional non-sensitive calls flagged from note keywords, mainly restraining-order references.</td></tr>
+        <tr><td>Combined DV calls</td><td>971</td><td>Structured plus notes-based flags.</td></tr>
+        <tr><td>Notes-only DV calls</td><td>106</td><td>Text adds cases beyond structured codes in this sample.</td></tr>
+        <tr><td>Structured-only DV calls</td><td>865</td><td>Structured DV records have suppressed notes, so no same-record text validation is possible.</td></tr>
+        <tr><td>Redacted/suppressed note rate</td><td>2.61%</td><td>Consistent with sensitive-call suppression.</td></tr>
+      </table>
+      <p class="small">Important: `ro` is a broad keyword. The 106 notes-only matches should be manually reviewed before being used in a serious empirical design.</p>
+    </section>
+
+    <figure>
+      <img src="data/processed/dv_aqi_plot.png" alt="Line chart of San Francisco daily domestic violence call counts and daily AQI for the pilot period">
+      <figcaption>Descriptive plot generated by the pipeline. It is useful for first impressions, not causal interpretation.</figcaption>
+    </figure>
+
+    <figure>
+      <img src="data/processed/sf_2024_aqi_distribution.png" alt="Distribution of San Francisco county AQI in 2024, including monthly moderate pollution days and current CAD window">
+      <figcaption>Full-year AQI distribution shows that the current CAD window captures only a small part of the moderate-pollution variation.</figcaption>
+    </figure>
+
+    <div class="grid">
+      <section>
+        <h2>Dataset Takeaways</h2>
+        <ul>
+          <li><strong>San Francisco:</strong> feasible for a public-data pilot; has structured call codes, a sensitive-call flag, and note fields.</li>
+          <li><strong>Dallas:</strong> has `offensenarrative`, but it is archived offense narrative data rather than live CAD notes.</li>
+          <li><strong>Austin:</strong> public schema has categorical descriptions, but no raw unstructured text fields.</li>
+          <li><strong>EPA AQI:</strong> merged cleanly at the county-day level, but is spatially coarse.</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Shock Merge</h2>
+        <table>
+          <tr><th>Measure</th><th>Value</th></tr>
+          <tr><td>AQI merged days</td><td>64 of 64</td></tr>
+          <tr><td>PM2.5 AQI &gt; 50 smoke-proxy days</td><td>7</td></tr>
+          <tr><td>AQI &gt; 100 extreme-pollution days</td><td>0</td></tr>
+        </table>
+        <p class="small">A stronger design should add temperature, weekday, holiday, seasonality, and station-level or plume-based exposure measures.</p>
+      </section>
+    </div>
+
+    <section>
+      <h2>Bottom Line</h2>
+      <p>The pilot works as a feasibility demonstration. It shows that public SF note fields can add DV-related cases beyond structured codes, but the text is constrained by suppression on sensitive calls. Treat this as evidence for measurement feasibility, not evidence of causal effects from air quality or smoke.</p>
+    </section>
+  </main>
+</body>
+</html>

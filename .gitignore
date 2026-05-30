@@ -1,0 +1,8 @@
+# Local environment variables and keys
+.env
+api_key.txt
+*.key
+.env.*
+.venv/
+__pycache__/
+.pytest_cache/

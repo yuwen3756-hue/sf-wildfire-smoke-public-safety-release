@@ -1,0 +1,22 @@
+# Task Checklist: Overhaul Release Package to Reviewer Reproducibility Package
+
+- [x] **Pass 1: Data Samples and Source Catalog**
+  - [x] **Phase 1: Define & Implement Release Data Policy**
+    - [x] Identify source paths and event-window boundaries for September 2020 Orange Sky (2020-08-11 to 2020-10-15).
+    - [x] Map out specific columns to drop (notes, addresses, exact coordinates) for each dataset to maintain strict privacy.
+  - [x] **Phase 3: Add Access & Metadata Documentation**
+    - [x] Create `data/metadata/source_catalog.json` listing datasets, landing URLs, description columns, and privacy filters.
+    - [x] Create `data/metadata/source_queries.json` recording exact event-window SoQL query parameters.
+    - [x] Write `report/source_data_guide.md` explaining the public data layers, access details, and privacy boundaries.
+  - [x] **Phase 4: Build Safe extracts via script**
+    - [x] Create `src/build_reviewer_sample_data.py` to extract 100-row samples and complete event-window files under `data/official_samples/` and `data/event_window_extracts/` with strict redactions.
+    - [x] Implement strict ID-redaction (hashing incident/cad identifiers) and field exclusions.
+    - [x] Generate `metadata/safe_sample_privacy_audit.json` listing kept/dropped columns, row counts, and hashes.
+    - [x] Implement final console output displaying the summary status mini-table (`output_file | rows | columns | size_mb | required_or_optional | privacy_status`).
+    - [x] Report row counts and file sizes of the generated event-window extracts before registering.
+    - [x] Verify that all outputs are 100% privacy-compliant (no raw notes, credentials, or coordinates).
+  - [x] **Phase 7: Manifest Update & Validation**
+    - [x] Register new files and re-sync hashes inside `metadata/release_manifest.json`.
+    - [x] Update `src/check_release_outputs.py` to make new files required.
+    - [x] Update layout description in `README.md`.
+    - [x] Run automated tests: `check_project_harness.py`, `pytest`, and `check_release_outputs.py`.

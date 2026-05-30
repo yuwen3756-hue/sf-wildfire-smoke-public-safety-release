@@ -1,0 +1,23 @@
+{
+  "pack_name": "2026-05-30_current_status_compact",
+  "created_for": "WebAI context upload",
+  "privacy_status": "privacy-safe aggregate/report context; no raw CAD notes",
+  "recommended_first_file": "START_PROMPT.md",
+  "files": [
+    "README.md",
+    "START_PROMPT.md",
+    "CURRENT_STATUS_BRIEF.md",
+    "METHOD_AND_LANGUAGE_GUARDRAILS.md",
+    "EVIDENCE_MANIFEST.md",
+    "context/shared_webai_memory_snapshot.md",
+    "context/knowledge_graph_snapshot.md",
+    "tables/ems_reconciliation_window_summary.csv",
+    "tables/ems_bundling_window_summary.csv",
+    "tables/hourly_saturation_summary.csv",
+    "tables/weather_context_summary.csv",
+    "key_reports/sffd_ems_diagnostics_report.md",
+    "key_reports/01_full_cad_classification_and_workload_report.md"
+  ],
+  "interpretation_boundary": "descriptive reported-call and administrative-record analysis; no causal incidence claims"
+}
+

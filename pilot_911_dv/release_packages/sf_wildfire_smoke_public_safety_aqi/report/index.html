@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SF Wildfire Smoke & Public Safety: AQI Threshold Panel Analysis</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- MathJax -->
+  <script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+  };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <!-- Premium CSS styling -->
+  <style>
+    :root {
+      --bg-primary: #f8fafc;
+      --bg-panel: #ffffff;
+      --text-primary: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --table-header: #f1f5f9;
+      --table-row-alt: #f8fafc;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --alert-note-bg: #eff6ff;
+      --alert-note-border: #bfdbfe;
+      --alert-note-text: #1e3a8a;
+      --alert-warning-bg: #fffbeb;
+      --alert-warning-border: #fde68a;
+      --alert-warning-text: #78350f;
+    }
+    
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-panel: #1e293b;
+      --text-primary: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --border: #334155;
+      --table-header: #1e293b;
+      --table-row-alt: #0f172a;
+      --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+      --alert-note-bg: #1e3a8a30;
+      --alert-note-border: #1d4ed8;
+      --alert-note-text: #93c5fd;
+      --alert-warning-bg: #78350f30;
+      --alert-warning-border: #b45309;
+      --alert-warning-text: #fde68a;
+    }
+    
+    * {
+      box-sizing: border-box;
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+    
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+    
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      color: white;
+      padding: 60px 40px 40px;
+      text-align: left;
+      position: relative;
+    }
+    
+    header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2.3rem;
+      margin: 0 0 10px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    
+    header p {
+      color: #93c5fd;
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 400;
+      max-width: 850px;
+    }
+    
+    .theme-toggle {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 40px auto 80px;
+      padding: 0 20px;
+    }
+    
+    /* Document Elements */
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      margin-top: 1.8rem;
+      margin-bottom: 0.8rem;
+      letter-spacing: -0.02em;
+    }
+    
+    h1 { font-size: 2.2rem; border-bottom: 2px solid var(--border); padding-bottom: 8px; }
+    h2 { font-size: 1.8rem; border-bottom: 1px solid var(--border); padding-bottom: 6px; margin-top: 2.5rem; }
+    h3 { font-size: 1.4rem; }
+    h4 { font-size: 1.1rem; }
+    
+    p {
+      margin: 0 0 1.2rem;
+      color: var(--text-primary);
+    }
+    
+    hr {
+      border: 0;
+      height: 1px;
+      background: var(--border);
+      margin: 40px 0;
+    }
+    
+    /* Code and Pre */
+    code {
+      font-family: Consolas, Monaco, 'Andale Mono', monospace;
+      background-color: var(--table-header);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.9em;
+    }
+    
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border: 1px solid #1e293b;
+    }
+    
+    pre code {
+      background-color: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      box-shadow: var(--shadow);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    th {
+      background-color: var(--table-header);
+      font-weight: 600;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    
+    tr:nth-child(even) {
+      background-color: var(--table-row-alt);
+    }
+    
+    /* Alerts styling */
+    .alert {
+      padding: 16px;
+      margin: 1.5rem 0;
+      border-left: 4px solid;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .alert-note, .alert-important {
+      background-color: var(--alert-note-bg);
+      border-color: var(--alert-note-border);
+      color: var(--alert-note-text);
+    }
+    
+    .alert-warning, .alert-caution {
+      background-color: var(--alert-warning-bg);
+      border-color: var(--alert-warning-border);
+      color: var(--alert-warning-text);
+    }
+    
+    /* Lists */
+    ul, ol {
+      margin: 0 0 1.5rem;
+      padding-left: 24px;
+    }
+    
+    li {
+      margin-bottom: 6px;
+    }
+    
+    /* Images and Figures */
+    p img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 1.5rem auto;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    
+    /* Custom premium details styles */
+    .toc {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow);
+    }
+    
+    .toc ul {
+      margin-bottom: 0;
+    }
+    
+    .toc-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-top: 0;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SF Wildfire Smoke & Public Safety: AQI Threshold Panel Analysis</h1>
+    <p>Self-contained replication report of supervisor-district panel regressions across six historical San Francisco wildfire-smoke events (2017–2021).</p>
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <span id="theme-icon">🌙</span> <span id="theme-text">Dark Mode</span>
+    </button>
+  </header>
+  
+  <div class="container">
+    <h1 id="sf-wildfire-smoke-and-public-safety-reviewer-landing-page">SF Wildfire Smoke and Public Safety — Reviewer Landing Page</h1>
+<p><strong>Package:</strong> <code>sf_wildfire_smoke_public_safety_aqi</code>
+<strong>Date:</strong> 2026-05-30
+<strong>Version:</strong> v1.4.0</p>
+<p>Welcome to the reviewer landing page for the San Francisco wildfire-smoke public-safety AQI release package. This page provides a fast navigation map to the three core reports, the reproduction notebook, and the supporting data and outputs.</p>
+<hr />
+<h2 id="report-inventory">Report Inventory</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Report</th>
+<th>Focus</th>
+<th>Primary Audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong><a href="01_full_cad_classification_and_workload_report.md">Full CAD Classification and Workload Report</a></strong></td>
+<td>Orange Sky micro-dynamics, v0.2-to-v0.3 text-availability correction, hybrid NLP/CAD classification scale-up, composite workload index, and PASSING CALL/administrative sensitivity analysis.</td>
+<td>Professor / senior reviewer</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong><a href="02_methods_and_reproduction_guide.md">Methods and Reproduction Guide</a></strong></td>
+<td>Econometric design, panel structure, fixed-effects specification, rank deficiency, standard-error clustering, robustness-test architecture, and reproducibility pathways.</td>
+<td>Methods reviewer / replicator</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong><a href="03_historical_aqi_panel_and_robustness.md">Historical AQI Panel and Robustness Report</a></strong></td>
+<td>2017–2021 six-event supervisor-district panel regression results, main coefficient tables, robustness checks (2-bin vs 3-bin, date vs area clustering, COVID sensitivity, weather controls), visualization references, and substantive interpretation.</td>
+<td>General reviewer / policy reader</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reproduction-notebook">Reproduction Notebook</h2>
+<p>The guided replication and visual EDA dashboard is located at:</p>
+<ul>
+<li><strong><a href="../notebooks/reviewer_reproduce_and_explore.ipynb"><code>notebooks/reviewer_reproduce_and_explore.ipynb</code></a></strong> — The new consolidated replication and exploration notebook. Replaces the legacy <code>reproduce_smoke_aqi_panel.ipynb</code> (which remains as a backward-compatibility redirect stub). It reproduces all primary, alternative, and robustness models, contains a full reconstructed Workload Index v3 derivation, and includes an interactive sensitivity analysis appendix.</li>
+</ul>
+<h2 id="key-output-files">Key Output Files</h2>
+<table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processed district-day exposure panel</td>
+<td><code>data/processed/district_day_exposure_panel.csv</code></td>
+</tr>
+<tr>
+<td>Primary regression coefficients</td>
+<td><code>outputs/regression_coefficients_primary.csv</code></td>
+</tr>
+<tr>
+<td>Robustness coefficients (8 models)</td>
+<td><code>outputs/smoke_aqi_robustness_coefficients.csv</code></td>
+</tr>
+<tr>
+<td>COVID sensitivity coefficients</td>
+<td><code>outputs/covid_sensitivity_coefficients.csv</code></td>
+</tr>
+<tr>
+<td>Regression coefficient plots</td>
+<td><code>plots/smoke_aqi_regression_primary.png</code>, <code>plots/smoke_aqi_regression_overview.png</code></td>
+</tr>
+<tr>
+<td>Robustness comparison plots</td>
+<td><code>plots/smoke_aqi_robustness_total_calls.png</code>, <code>plots/smoke_aqi_robustness_timing_outcomes.png</code></td>
+</tr>
+<tr>
+<td>Release manifest with file hashes</td>
+<td><code>metadata/release_manifest.json</code></td>
+</tr>
+<tr>
+<td>Report inventory (old-to-new path map)</td>
+<td><code>metadata/report_inventory.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="quick-reference-questions-to-report-sections">Quick Reference: Questions to Report Sections</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Report Section</th>
+<th>Notebook Section</th>
+<th>Output File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Do severe smoke days reduce reported CAD calls?</td>
+<td>Full CAD Report Section 7</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 8: Historical Panel Regression</a></td>
+<td><code>outputs/regression_coefficients_primary.csv</code></td>
+</tr>
+<tr>
+<td>Are results robust to weather?</td>
+<td>Methods Section 5</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 9: Robustness Checks</a></td>
+<td><code>outputs/smoke_aqi_robustness_coefficients.csv</code></td>
+</tr>
+<tr>
+<td>Is COVID driving the pattern?</td>
+<td>Historical Panel Section 12</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 9: Robustness Checks</a></td>
+<td><code>outputs/covid_sensitivity_coefficients.csv</code></td>
+</tr>
+<tr>
+<td>How was text-availability bias corrected?</td>
+<td>Full CAD Report Sections 3-4</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 6: Classification Taxonomy</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>What is the panel structure and identification strategy?</td>
+<td>Methods Sections 2-3</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 5: Aggregation and Denominator Tiers</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Are DV outcomes interpretable at the district level?</td>
+<td>Full CAD Report Section 7.6</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 4: Redactions &amp; Privacy</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>What are the main limitations?</td>
+<td>Full CAD Report Section 9</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 4: Redactions &amp; Privacy</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>How do results compare to prior pollution-policing literature?</td>
+<td>Historical Panel Section 10</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 9: Robustness Checks</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>How were robustness models estimated?</td>
+<td>Methods Section 5</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 9: Robustness Checks</a></td>
+<td><code>outputs/smoke_aqi_robustness_spec_manifest.json</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="verification">Verification</h2>
+<p>To verify the release package integrity, run:</p>
+<pre><code class="language-powershell">C:\Users\zhuyw\anaconda3\python.exe pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/src/check_release_outputs.py
+</code></pre>
+<p>Full project-level validation (harness, tests, and release outputs) is described in the package <code>README.md</code>.</p>
+<hr />
+<p><em>This landing page and all linked reports use public, redacted/suppressed 911/CAD call data. All language is descriptive and non-causal. No raw CAD notes, API keys, or spatial identifiers for sensitive calls are exposed.</em>
+</write_to_file></p>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      const body = document.body;
+      const currentTheme = body.getAttribute("data-theme");
+      const icon = document.getElementById("theme-icon");
+      const text = document.getElementById("theme-text");
+      
+      if (currentTheme === "dark") {
+        body.removeAttribute("data-theme");
+        icon.innerText = "🌙";
+        text.innerText = "Dark Mode";
+        localStorage.setItem("theme", "light");
+      } else {
+        body.setAttribute("data-theme", "dark");
+        icon.innerText = "☀️";
+        text.innerText = "Light Mode";
+        localStorage.setItem("theme", "dark");
+      }
+    }
+    
+    // Load theme on startup
+    window.onload = function() {
+      const savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "dark") {
+        document.body.setAttribute("data-theme", "dark");
+        document.getElementById("theme-icon").innerText = "☀️";
+        document.getElementById("theme-text").innerText = "Light Mode";
+      }
+    }
+  </script>
+</body>
+</html>

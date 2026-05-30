@@ -1,0 +1,41 @@
+{
+  "version": "v1.4.0",
+  "created_at": "2026-05-30T04:17:00Z",
+  "description": "Maps old report paths to new report paths after the report-system integration overhaul.",
+  "mappings": [
+    {
+      "old_path": "report/professor_synthesis_report.md",
+      "new_path": "report/01_full_cad_classification_and_workload_report.md",
+      "label": "Full CAD Classification and Workload Report",
+      "note": "Original professor synthesis report; now the primary full-CAD report."
+    },
+    {
+      "old_path": "report/reproduction_methodology_guide.md",
+      "new_path": "report/02_methods_and_reproduction_guide.md",
+      "label": "Methods and Reproduction Guide",
+      "note": "Unchanged content; renamed for ordering clarity."
+    },
+    {
+      "old_path": "report/index.md (legacy long visual report)",
+      "new_path": "report/03_historical_aqi_panel_and_robustness.md",
+      "label": "Historical AQI Panel and Robustness Report",
+      "note": "Formerly the main visual index; now a dedicated sub-report."
+    }
+  ],
+  "new_files": [
+    {
+      "path": "report/index.md",
+      "description": "Reviewer landing page with navigation to all sub-reports, notebook, and outputs."
+    },
+    {
+      "path": "metadata/report_inventory.json",
+      "description": "This file. Maps old paths to new paths."
+    }
+  ],
+  "compatibility_stubs": [
+    {
+      "path": "report/professor_synthesis_report.md",
+      "note": "Now a stub pointing to 01_full_cad_classification_and_workload_report.md."
+    }
+  ]
+}

@@ -1,0 +1,537 @@
+{
+  "package": "sf_wildfire_smoke_public_safety_aqi",
+  "version": "1.4.4",
+  "regenerated_at": "2026-05-30T09:36:09.367139+00:00",
+  "strategy": "metadata/release_manifest.json uses self_reference placeholder to avoid recursive hashing",
+  "files": [
+    {
+      "path": "data/event_window_extracts/cad_orange_sky_2020.csv",
+      "size_bytes": 38313621,
+      "size_mb": 36.539,
+      "sha256": "cff852c60b0047aa53011acd9347c567e32d31a97f24840ec8a449f83a932823"
+    },
+    {
+      "path": "data/event_window_extracts/incidents_orange_sky_2020.csv",
+      "size_bytes": 5561589,
+      "size_mb": 5.304,
+      "sha256": "caf002d98a13e609946dab403fc4440a27be44f5adb91233d05d75680ff94be0"
+    },
+    {
+      "path": "data/event_window_extracts/ripa_orange_sky_2020.csv",
+      "size_bytes": 2498225,
+      "size_mb": 2.382,
+      "sha256": "65cbf562b1a4b7188dbf74ab10f94f4e91202bbada2923fbede2b52064f80786"
+    },
+    {
+      "path": "data/event_window_extracts/uof_orange_sky_2020.csv",
+      "size_bytes": 64861,
+      "size_mb": 0.062,
+      "sha256": "a0ad736bd3c224e4f9f34a4bd9bba6810419005bff8f2568365aa8e769576ac8"
+    },
+    {
+      "path": "data/metadata/source_catalog.json",
+      "size_bytes": 8419,
+      "size_mb": 0.008,
+      "sha256": "5b82f2d22e0627c980f99aa9c7011c6c83d217d52b1442ee5da3e79d9942187d"
+    },
+    {
+      "path": "data/metadata/source_queries.json",
+      "size_bytes": 2788,
+      "size_mb": 0.003,
+      "sha256": "86ff4653b6635147ab7d10d2076f276061d77e3003cb3ab188371aaa11a50bed"
+    },
+    {
+      "path": "data/metadata/source_references.json",
+      "size_bytes": 2086,
+      "size_mb": 0.002,
+      "sha256": "3564d96a94779944245d5bf8374e8ef325a07d7a5e92aa06301ea835adf5a168"
+    },
+    {
+      "path": "data/official_samples/cad_100row_sample.csv",
+      "size_bytes": 34123,
+      "size_mb": 0.033,
+      "sha256": "2a1655197baad41805749fff951aa81ba1b3d3b6d235197cb0704c32600e2e38"
+    },
+    {
+      "path": "data/official_samples/incidents_100row_sample.csv",
+      "size_bytes": 28480,
+      "size_mb": 0.027,
+      "sha256": "9232d6bad8eaac35e78ffc0d2a12631074ab01dd842d2b8a065756263d3bb0a1"
+    },
+    {
+      "path": "data/official_samples/ripa_100row_sample.csv",
+      "size_bytes": 52348,
+      "size_mb": 0.05,
+      "sha256": "13d1c360d6ba93feb0b09f1af24c4f0069f82aea80929d83e00f09de5fd350df"
+    },
+    {
+      "path": "data/official_samples/uof_100row_sample.csv",
+      "size_bytes": 39794,
+      "size_mb": 0.038,
+      "sha256": "1404b08bd02f5283dbde0cbe38a276478db9421ff564e91fd70889e30dd9aeef"
+    },
+    {
+      "path": "data/processed/district_day_exposure_panel.csv",
+      "size_bytes": 1512205,
+      "size_mb": 1.442,
+      "sha256": "0862ef8b56dd81a1b2b3f8e290c15d547b932b9e9cc1878e0890ace5118291ad"
+    },
+    {
+      "path": "data/processed/exposure_bin_summary.csv",
+      "size_bytes": 194,
+      "size_mb": 0.0,
+      "sha256": "b18bb5b06bc96824f1ea16968d8e3e5364e0d5fc51cea9f07e28963c7538f941"
+    },
+    {
+      "path": "data/processed/first_order_class_mapping.csv",
+      "size_bytes": 2708,
+      "size_mb": 0.003,
+      "sha256": "604af44b606904940c72c5b6010663628fedda4e99a8f33eac1c69a79090a0c1"
+    },
+    {
+      "path": "data/processed/historical_event_registry.csv",
+      "size_bytes": 5701,
+      "size_mb": 0.005,
+      "sha256": "dafb66fda140989c71231ad9562246e924c09225867fe464639ccf870b59845e"
+    },
+    {
+      "path": "data/README.md",
+      "size_bytes": 2572,
+      "size_mb": 0.002,
+      "sha256": "7f75b4f096c91e5b93c2de2e77b8541bbf388b76acdf93917314b5853db8cbe9"
+    },
+    {
+      "path": "environment.yml",
+      "size_bytes": 285,
+      "size_mb": 0.0,
+      "sha256": "4ce16cb7d28ee3dc3810feda7ae2109c095c1622821982c01111100bfa43069e"
+    },
+    {
+      "path": "metadata/release_manifest.json",
+      "size_bytes": 18374,
+      "size_mb": 0.018,
+      "sha256": "self_reference"
+    },
+    {
+      "path": "metadata/report_inventory.json",
+      "size_bytes": 1554,
+      "size_mb": 0.001,
+      "sha256": "d9d1a4350224856fdb9de978d9bda3e5e42995da261e4577bc37ee6d7222d9ce"
+    },
+    {
+      "path": "metadata/safe_sample_privacy_audit.json",
+      "size_bytes": 8708,
+      "size_mb": 0.008,
+      "sha256": "2ed7157e8cf1d375add0e4af52aa398f11f8b17480edfd7a72c8e170d67db65c"
+    },
+    {
+      "path": "notebooks/reproduce_smoke_aqi_panel.ipynb",
+      "size_bytes": 1298,
+      "size_mb": 0.001,
+      "sha256": "a4e1b6f200b4e2763d2ac34052497a9f80da9ada70ba201fd98afbcb1dde4499"
+    },
+    {
+      "path": "notebooks/reviewer_reproduce_and_explore.ipynb",
+      "size_bytes": 28858,
+      "size_mb": 0.028,
+      "sha256": "f89fb3bec28333b8d198310c7d3f51ec8e89a0089f791936a44af9e87496d0c2"
+    },
+    {
+      "path": "outputs/covid_sensitivity_coefficients.csv",
+      "size_bytes": 72315,
+      "size_mb": 0.069,
+      "sha256": "ae42cbf4e7f54cdb8ec63f3cc7bd8c5e6650d4c5f28a5b2c082ec55416c79ae8"
+    },
+    {
+      "path": "outputs/covid_sensitivity_model_summary.csv",
+      "size_bytes": 1322,
+      "size_mb": 0.001,
+      "sha256": "f5796fd1d48286bacb9510903f5dae7115d99af7b221494341f68b4aacb96be0"
+    },
+    {
+      "path": "outputs/regression_coefficients.csv",
+      "size_bytes": 16650,
+      "size_mb": 0.016,
+      "sha256": "cc2a325671291865371dedd454c228d337232fd38fe1738690de1b4e71a96758"
+    },
+    {
+      "path": "outputs/regression_coefficients_appendix.csv",
+      "size_bytes": 1742,
+      "size_mb": 0.002,
+      "sha256": "fdc1bdd9b217f7f27f71f8618c80c9dfed4943a49071455af17f184526262c13"
+    },
+    {
+      "path": "outputs/regression_coefficients_primary.csv",
+      "size_bytes": 8151,
+      "size_mb": 0.008,
+      "sha256": "2e41b6d2326bbfdfbac0c7c1526b3d615b4409cc6c423d004afc6694ef187f2f"
+    },
+    {
+      "path": "outputs/regression_panel_metadata.json",
+      "size_bytes": 1747,
+      "size_mb": 0.002,
+      "sha256": "a9f13643d7711b31c2b58047d118ad762aa4c155fd04f297b479d9b17a8c8532"
+    },
+    {
+      "path": "outputs/smoke_aqi_robustness_coefficients.csv",
+      "size_bytes": 127212,
+      "size_mb": 0.121,
+      "sha256": "463e5da13e4445c65f9563e1be3f2687c83788062f12d8b15a151160a56ea1c4"
+    },
+    {
+      "path": "outputs/smoke_aqi_robustness_exposure_counts.csv",
+      "size_bytes": 595,
+      "size_mb": 0.001,
+      "sha256": "c496daacc55e7133427acd79845822206d27a8b6fa830e5138d1b6176f3849d6"
+    },
+    {
+      "path": "outputs/smoke_aqi_robustness_model_summary.csv",
+      "size_bytes": 2398,
+      "size_mb": 0.002,
+      "sha256": "4cb560f655b0741c2ee2214e4a1602317e853c9bda08f47ee74d2e8a52ed0a6a"
+    },
+    {
+      "path": "outputs/smoke_aqi_robustness_spec_manifest.json",
+      "size_bytes": 6384,
+      "size_mb": 0.006,
+      "sha256": "a98506de536d6d2851037ca0edfae11d0d610073faacccca2c19d0720f8aa17e"
+    },
+    {
+      "path": "plots/case_2017_09_01.png",
+      "size_bytes": 392675,
+      "size_mb": 0.374,
+      "sha256": "ca9335cdbef97c571857ab53a09dce6cd3b750e9b58cd91d1c707b08fa8d159b"
+    },
+    {
+      "path": "plots/case_2017_10_10.png",
+      "size_bytes": 342948,
+      "size_mb": 0.327,
+      "sha256": "a4c8cf9518748ebe3c8c8535747840f77b266a955b4736c9318b8329f75add15"
+    },
+    {
+      "path": "plots/case_2018_11_09.png",
+      "size_bytes": 386482,
+      "size_mb": 0.369,
+      "sha256": "0a43c69f2bf1732f1cf8319d559e9b7794721d5edf94e1f7383b0acc592efc7a"
+    },
+    {
+      "path": "plots/case_2020_09_10.png",
+      "size_bytes": 403851,
+      "size_mb": 0.385,
+      "sha256": "06cc7259c15c4740125f85420168b035dfbc691ed39ed75990aa5e7f4a318ac7"
+    },
+    {
+      "path": "plots/case_2020_10_01.png",
+      "size_bytes": 387556,
+      "size_mb": 0.37,
+      "sha256": "18849bf4b93d76ec082c8447bd379f187a79c219bd5fe8fb941366e43ceb121f"
+    },
+    {
+      "path": "plots/case_2021_08_15.png",
+      "size_bytes": 450202,
+      "size_mb": 0.429,
+      "sha256": "3d23297f40e72678451298f0bc01df7e66f6d29e99889657a7b4c3834ff717a7"
+    },
+    {
+      "path": "plots/covid_sensitivity_timing_outcomes.png",
+      "size_bytes": 593794,
+      "size_mb": 0.566,
+      "sha256": "674dad5bfb80ce9143d047e41e1b78bddba0329b76f4a3f902325cf5dc5c9be1"
+    },
+    {
+      "path": "plots/covid_sensitivity_total_calls.png",
+      "size_bytes": 266463,
+      "size_mb": 0.254,
+      "sha256": "912920a2f4da36e660bfbe8d6e932e2061b8883318af7478c07196c01049919b"
+    },
+    {
+      "path": "plots/direct_dv_vs_ro_event_time.png",
+      "size_bytes": 930087,
+      "size_mb": 0.887,
+      "sha256": "c083d65f486eedd6d6d8bf85a60a07567efdac8a49216e3219b3d7c55a452518"
+    },
+    {
+      "path": "plots/dv_redaction_diagram.png",
+      "size_bytes": 132368,
+      "size_mb": 0.126,
+      "sha256": "67b5bc39bd76d9f4fb566a8aacc3b886cb6b035367f7295b79c7d594cb98bb80"
+    },
+    {
+      "path": "plots/event_aqi_timeline_heatmap.png",
+      "size_bytes": 209316,
+      "size_mb": 0.2,
+      "sha256": "2879450c7cb71115f2335d945b681c5caa2c9f313533b8880bac0629a19eea0b"
+    },
+    {
+      "path": "plots/event_overlay_total_dv.png",
+      "size_bytes": 757083,
+      "size_mb": 0.722,
+      "sha256": "77ec00274da67938322f17b239e4a9ae18cf0efbc698cc05e2dc43881fa6a2c0"
+    },
+    {
+      "path": "plots/key_total_calls_coefficient.png",
+      "size_bytes": 188211,
+      "size_mb": 0.179,
+      "sha256": "b398c7200e6735c49d933d188b017fdd6b7cae88ed7aec02d06829b6d57a7b19"
+    },
+    {
+      "path": "plots/negative_controls_event_time.png",
+      "size_bytes": 1478008,
+      "size_mb": 1.41,
+      "sha256": "eb6dddca9d06d46b91fd3d170b31a5f7cbdec45cdcc3b68b1e43c2e9b7e64825"
+    },
+    {
+      "path": "plots/panel_aqi_bin_distribution.png",
+      "size_bytes": 175745,
+      "size_mb": 0.168,
+      "sha256": "f9d2791237f415ecb37da748754e66644f400b15a270e2211199447c4edceaa4"
+    },
+    {
+      "path": "plots/pipeline_diagram.png",
+      "size_bytes": 204087,
+      "size_mb": 0.195,
+      "sha256": "55993c51d1fb22fd5fc0a0bab7985cc2c19d23c651573312205e776ed84ad083"
+    },
+    {
+      "path": "plots/robustness_matrix_total_calls.png",
+      "size_bytes": 276352,
+      "size_mb": 0.264,
+      "sha256": "eeff93c876a415cdd52d4a65ddc92aee14f13584c6762046ef39e4b71289eebc"
+    },
+    {
+      "path": "plots/smoke_aqi_regression_appendix.png",
+      "size_bytes": 249658,
+      "size_mb": 0.238,
+      "sha256": "78cc8c7c91b058624b814f8f0b74f1d5d86fe6c6f80706255868102503f7af3b"
+    },
+    {
+      "path": "plots/smoke_aqi_regression_controls.png",
+      "size_bytes": 531088,
+      "size_mb": 0.506,
+      "sha256": "a94cd5277a9741bb9874692d83884a74b0ac2197a779417bf3684d968c969e0d"
+    },
+    {
+      "path": "plots/smoke_aqi_regression_overview.png",
+      "size_bytes": 399703,
+      "size_mb": 0.381,
+      "sha256": "a42faa920742f097ff5092914795b1d1b5de28cc216fea7326c61c5eb6c1436f"
+    },
+    {
+      "path": "plots/smoke_aqi_regression_primary.png",
+      "size_bytes": 645879,
+      "size_mb": 0.616,
+      "sha256": "89a2f4c0cee7d92410ab8dcdb9f6454481a77b2e87443591bf3575be362cdd51"
+    },
+    {
+      "path": "plots/smoke_aqi_robustness_onview_rate.png",
+      "size_bytes": 242852,
+      "size_mb": 0.232,
+      "sha256": "7b188e56e353b2958a3899a4f65837d82561c397573427568698eedcc0baeae6"
+    },
+    {
+      "path": "plots/smoke_aqi_robustness_timing_outcomes.png",
+      "size_bytes": 299267,
+      "size_mb": 0.285,
+      "sha256": "1d324b943cb1b96caa31db83727a1c4b39d8d78aeb4ba95e9e140251e920cdd5"
+    },
+    {
+      "path": "plots/smoke_aqi_robustness_total_calls.png",
+      "size_bytes": 677109,
+      "size_mb": 0.646,
+      "sha256": "1d14efdf2e2a6fec19addbb5cafd43047b552363c8c42a6bc2184a52b12cc8da"
+    },
+    {
+      "path": "plots/vscore_distribution.png",
+      "size_bytes": 71077,
+      "size_mb": 0.068,
+      "sha256": "5629398af4e0a1046405dd58db4ff98b40b41fdd9227efde69f857fc8e885edf"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4298,
+      "size_mb": 0.004,
+      "sha256": "68f363e732c93738c35f1a98cfaa0751423a8818fb3f157b9b6db5e5989c32c1"
+    },
+    {
+      "path": "report/01_full_cad_classification_and_workload_report.md",
+      "size_bytes": 28630,
+      "size_mb": 0.027,
+      "sha256": "18c11998a6b35d03b41afb5c0b019f4ae20c59d6b41d058200a12d44580b2498"
+    },
+    {
+      "path": "report/02_methods_and_reproduction_guide.md",
+      "size_bytes": 30932,
+      "size_mb": 0.029,
+      "sha256": "e538f0fed440f21e0ed03414f631ee14e211e9dc7400d201c9bdc52fa5db3394"
+    },
+    {
+      "path": "report/03_historical_aqi_panel_and_robustness.md",
+      "size_bytes": 45406,
+      "size_mb": 0.043,
+      "sha256": "98f938fee60867e3fb8f9fd89857145acf0607b204dca89678a5bae296340291"
+    },
+    {
+      "path": "report/index.html",
+      "size_bytes": 15946,
+      "size_mb": 0.015,
+      "sha256": "4ac3362ce7151c1af98ab1722c2a5756ab90d8098321ea49cc4d7f5d4999667d"
+    },
+    {
+      "path": "report/index.md",
+      "size_bytes": 6236,
+      "size_mb": 0.006,
+      "sha256": "bd493cdc8f3d2814193701fb4cbb3cb36ef4dc1b3ce9298909b6996c5f059554"
+    },
+    {
+      "path": "report/professor_synthesis_report.md",
+      "size_bytes": 354,
+      "size_mb": 0.0,
+      "sha256": "9739ff62876fabe67071761d6335facdd4f03c7edd1fd347186d485135d1333a"
+    },
+    {
+      "path": "report/reproduction_methodology_guide.md",
+      "size_bytes": 29447,
+      "size_mb": 0.028,
+      "sha256": "1eb0502b04fc6b7854155a80a496c303dbadbe9b43a98985c9819c720b4b384d"
+    },
+    {
+      "path": "report/source_data_guide.md",
+      "size_bytes": 11249,
+      "size_mb": 0.011,
+      "sha256": "d726715f341a6c42d0740940a5b4c312ff30c7db2c98ab352c5ce17a2b0a7bb2"
+    },
+    {
+      "path": "requirements.txt",
+      "size_bytes": 112,
+      "size_mb": 0.0,
+      "sha256": "5b0c7eb21cf3e35ef63f945c01ddbf00ea158baf5fe63091bca0992b45558e46"
+    },
+    {
+      "path": "src/build_historical_exposure_bins.py",
+      "size_bytes": 28857,
+      "size_mb": 0.028,
+      "sha256": "5cfef393f3fbf8b40a1dd4b0c2ebb0346d655d054a6ee3500aefe450559688c8"
+    },
+    {
+      "path": "src/build_reviewer_sample_data.py",
+      "size_bytes": 13928,
+      "size_mb": 0.013,
+      "sha256": "b7fd2f9ac581652114ce685398dd9b8dc66a6ac77a365abced7305ae2632f4f8"
+    },
+    {
+      "path": "src/check_release_outputs.py",
+      "size_bytes": 13823,
+      "size_mb": 0.013,
+      "sha256": "29eb9dd95de0ae761c20fc9ffbe2a70459b6237eb1b389b84ef41ce6fe085818"
+    },
+    {
+      "path": "src/classification/__init__.py",
+      "size_bytes": 1073,
+      "size_mb": 0.001,
+      "sha256": "dbdef5d20bb9368855fe87420d8278a1c9560eabb69be610a72cf59bf58d5ef5"
+    },
+    {
+      "path": "src/classification/cad_dictionary.py",
+      "size_bytes": 7425,
+      "size_mb": 0.007,
+      "sha256": "980bc97c9931afab7ea1f966756d819542b3cc0219e20a66edb0e759c8b353c9"
+    },
+    {
+      "path": "src/classification/first_order_taxonomy.py",
+      "size_bytes": 3789,
+      "size_mb": 0.004,
+      "sha256": "b6ff785bd5d89267415362546fa754220b4c26931327870be4eaf0281ce98f7d"
+    },
+    {
+      "path": "src/classification/hybrid_classifier.py",
+      "size_bytes": 8340,
+      "size_mb": 0.008,
+      "sha256": "93b98f9d3882f5526ec524f0d49fb8d5939283b76b6603b5894f8a4e378aab77"
+    },
+    {
+      "path": "src/classification/nlp_cache.py",
+      "size_bytes": 6959,
+      "size_mb": 0.007,
+      "sha256": "33faf3e7c447e4358ef5bd7de36692defea2e20a6dd02769dec14698f6e750d4"
+    },
+    {
+      "path": "src/classification/validation.py",
+      "size_bytes": 4684,
+      "size_mb": 0.004,
+      "sha256": "ae1c282e1e5948c3a9f51e982cbec2f1c2f83a722c48650362a069b15fd139e2"
+    },
+    {
+      "path": "src/generate_report_html.py",
+      "size_bytes": 11010,
+      "size_mb": 0.01,
+      "sha256": "9d7311064d4c9c51dc12a8441cde9066275fd46fb06aa2d0d159400b18fefd69"
+    },
+    {
+      "path": "src/generate_visual_report_assets.py",
+      "size_bytes": 19845,
+      "size_mb": 0.019,
+      "sha256": "9b32bd3808c7e1bc668ab79f333c5754b75513dd3db3c4aa320fa2c40d649267"
+    },
+    {
+      "path": "src/run_covid_sensitivity.py",
+      "size_bytes": 32760,
+      "size_mb": 0.031,
+      "sha256": "c4760fe62d7b746012fc12e04e56e750ee981c509fcd30cd2e93f09e7742ec90"
+    },
+    {
+      "path": "src/run_smoke_aqi_panel_regression.py",
+      "size_bytes": 60784,
+      "size_mb": 0.058,
+      "sha256": "8950720b538ba1ec5ae06918f9b77e668e01b5b278072cf286e96033b69a46aa"
+    },
+    {
+      "path": "src/smoke_aqi/__init__.py",
+      "size_bytes": 998,
+      "size_mb": 0.001,
+      "sha256": "ef958690c5e251b92fd33cb0277df1ffbe391c42e1e8322641acb016e4dfb62e"
+    },
+    {
+      "path": "src/smoke_aqi/exposure_bins.py",
+      "size_bytes": 5408,
+      "size_mb": 0.005,
+      "sha256": "7b46136a4aed3832939c7b5e188703aa26f7d745e1125b0e5ed23e0cd93398c0"
+    },
+    {
+      "path": "src/smoke_aqi/panel_building.py",
+      "size_bytes": 11086,
+      "size_mb": 0.011,
+      "sha256": "4a98526589633ab3e3ca2297b82317fb921b1ac7f84d050093ed19f621e78855"
+    },
+    {
+      "path": "src/smoke_aqi/plotting.py",
+      "size_bytes": 10529,
+      "size_mb": 0.01,
+      "sha256": "e43d8f05838f7ba3b0c10f20fd89936c56519ca135aa0ec717c94109299ca622"
+    },
+    {
+      "path": "src/smoke_aqi/privacy.py",
+      "size_bytes": 3796,
+      "size_mb": 0.004,
+      "sha256": "551b5554e4ed935151bb24c1c73b74fdcf5613f74e15849ac30469a8c77c01ae"
+    },
+    {
+      "path": "src/smoke_aqi/regression.py",
+      "size_bytes": 15920,
+      "size_mb": 0.015,
+      "sha256": "16ce432f7d9efe14ed5e77b203fe84de0be587800d99def52237c9d0fb3ca00f"
+    },
+    {
+      "path": "src/smoke_aqi/socrata_client.py",
+      "size_bytes": 3884,
+      "size_mb": 0.004,
+      "sha256": "bb0d32ed845e814d053b762cca7f5c8eb21b329f0f48457d5f3e4b58d2203921"
+    },
+    {
+      "path": "src/smoke_aqi/source_registry.py",
+      "size_bytes": 4261,
+      "size_mb": 0.004,
+      "sha256": "12199609a75d228ce2ab194e2b096a3813b9800c089d97225dd4a9396e64dd9a"
+    }
+  ],
+  "updated_at": "2026-05-30T00:00:00-04:00"
+}

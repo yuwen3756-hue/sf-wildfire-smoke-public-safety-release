@@ -1,0 +1,30 @@
+# Pass 3 Task Checklist: Notebook and Report Integration
+
+- [ ] **Phase 1: Create Reviewer Reproducibility Notebook**
+  - [ ] Create `notebooks/reviewer_reproduce_and_explore.ipynb` with all 10 sections.
+  - [ ] Implement Section 1: Orientation (Executive summary, Conda/Pip guides)
+  - [ ] Implement Section 2: Sources (DataSF Socrata data layers & URLs)
+  - [ ] Implement Section 3: Previews (Load and show 100-row samples from `data/official_samples/`)
+  - [ ] Implement Section 4: Redactions (Explain column drops, show public salt hashing for identifiers)
+  - [ ] Implement Section 5: Aggregation and Denominator Tiers (Explain daily district-day aggregation logic, median/winsorized delays, on-view rates, and Tiers A-D)
+  - [ ] Implement Section 6: Taxonomy & Library Imports (Import `src.classification.cad_dictionary` from release local `src` folder, show deterministic fallback code)
+  - [ ] Implement Section 7: Workload Index (Reconstruct Workload Index v3 for Orange Sky event window)
+  - [ ] Implement Section 8: Historical Panel & Library Imports (Import `src.smoke_aqi.regression` from release local `src` folder, dynamically run OLS model for one lightweight primary outcome)
+  - [ ] Implement Section 9: Robustness (Compare 2-bin vs 3-bin, Date vs Area clustering, weather controls, COVID models using precomputed CSV outputs)
+  - [ ] Implement Section 10: Checklist (Reviewer verification steps, script references)
+- [ ] **Phase 2: Legacy Notebook Redirect Stub**
+  - [ ] Overwrite `notebooks/reproduce_smoke_aqi_panel.ipynb` with a stub linking to the new notebook.
+- [ ] **Phase 3: Cross-Link Reports**
+  - [ ] Edit `report/index.md` (Update links and quick reference table with path + human-readable section labels)
+  - [ ] Edit `report/01_full_cad_classification_and_workload_report.md` (Add notebook links to key sections with path + human-readable labels)
+  - [ ] Edit `report/02_methods_and_reproduction_guide.md` (Add notebook links to key sections with path + human-readable labels)
+  - [ ] Edit `report/03_historical_aqi_panel_and_robustness.md` (Add notebook links to key sections with path + human-readable labels)
+- [ ] **Phase 4: HTML Compilation**
+  - [ ] Run `src/generate_report_html.py` to compile `report/index.html`.
+- [ ] **Phase 5: Automated Verification & Sync**
+  - [ ] Execute new notebook cell-by-cell using `nbconvert`.
+  - [ ] Scan executed notebook JSON for forbidden privacy fields: `call_type_original_notes`, `call_type_final_notes`, coordinates, addresses, credentials, and API tokens.
+  - [ ] Delete the executed test file.
+  - [ ] Register new files and update sizes/hashes in `metadata/release_manifest.json`.
+  - [ ] Update `REQUIRED_FILES` list in `src/check_release_outputs.py` to require the new notebook.
+  - [ ] Run `check_project_harness.py`, `check_release_outputs.py`, and `pytest`.

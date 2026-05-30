@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-05-21 14:38:58 | SF CAD 2zdj-bwza + EPA AQI Briefing</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5f6b78;
+      --line: #d8e0e8;
+      --bg: #f6f8fa;
+      --panel: #ffffff;
+      --blue: #2457a6;
+      --red: #b54a45;
+      --green: #28724f;
+      --amber: #a46418;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Segoe UI, Arial, sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      background: #182536;
+      color: white;
+      padding: 34px 42px 30px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 29px;
+      letter-spacing: 0;
+    }
+    header p {
+      margin: 0;
+      color: #dce5ef;
+      max-width: 1100px;
+    }
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 22px 44px;
+    }
+    section, figure {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 16px 0 8px;
+      font-size: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fbfcfd;
+    }
+    .metric strong {
+      display: block;
+      color: var(--blue);
+      font-size: 24px;
+      margin-bottom: 3px;
+    }
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      background: #fbfcfd;
+    }
+    code {
+      background: #eef2f6;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    pre {
+      background: #101820;
+      color: #edf4fb;
+      padding: 14px;
+      border-radius: 8px;
+      overflow: auto;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+    }
+    figcaption {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 8px;
+    }
+    .callout {
+      border-left: 4px solid var(--amber);
+      background: #fff8eb;
+      padding: 12px 14px;
+      border-radius: 6px;
+    }
+    .ok { color: var(--green); font-weight: 700; }
+    .warn { color: var(--amber); font-weight: 700; }
+    @media (max-width: 840px) {
+      header { padding: 28px 20px; }
+      .grid, .metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>2026-05-21 14:38:58 | SF CAD 2zdj-bwza + EPA AQI Briefing</h1>
+    <p>Big-picture summary of the public San Francisco CAD domestic-violence measurement pilot and the 2020 wildfire-smoke extension. Built for brainstorming with ChatGPT, Gemini, and web research tools.</p>
+  </header>
+  <main>
+    <section>
+      <h2>Executive Takeaways</h2>
+      <ul>
+        <li>The public SF CAD dataset is usable for a measurement pilot: structured DV codes exist and note fields exist for non-sensitive calls.</li>
+        <li>Public notes are suppressed for sensitive calls, so text is an expander for hidden DV-related cases, not a validation label for structured DV calls.</li>
+        <li>The 2024 AQI pilot merged cleanly but had too little pollution variation for substantive smoke analysis.</li>
+        <li>The 2020 wildfire-smoke window has a real exposure shock: peak AQI 223 and 8 PM2.5 AQI &gt; 100 days.</li>
+        <li>The 2020 event plot is counter-intuitive: total calls and reported DV calls fall during the highest-smoke window.</li>
+        <li>The current best interpretation is a reporting, mobility, or service-access response, not a decline in underlying DV incidence.</li>
+      </ul>
+      <div class="callout">
+        <strong>Research language rule:</strong> say "reported calls" and "descriptive event-window comparison."
+        Do not say the smoke event caused DV to rise or fall.
+      </div>
+    </section>
+
+    <section>
+      <h2>Data Sources</h2>
+      <table>
+        <tr><th>Source</th><th>Identifier / URL</th><th>Use</th><th>Status</th></tr>
+        <tr><td>SF Law Enforcement Dispatched Calls for Service - Closed</td><td>Socrata `2zdj-bwza`</td><td>CAD calls, structured call types, sensitive flag, public notes</td><td class="ok">Used</td></tr>
+        <tr><td>EPA AQS AirData daily AQI by county 2024</td><td>`daily_aqi_by_county_2024.zip`</td><td>Initial county AQI merge</td><td class="ok">Used</td></tr>
+        <tr><td>EPA AQS AirData daily AQI by county 2020</td><td>`daily_aqi_by_county_2020.zip`</td><td>Wildfire-smoke event window</td><td class="ok">Used</td></tr>
+        <tr><td>Dallas Bulk Police Narrative</td><td>Socrata `inke-qqax`</td><td>Possible NLP corpus, not main CAD panel</td><td class="warn">Limited</td></tr>
+        <tr><td>Austin APD CAD</td><td>Socrata `22de-7rzg`</td><td>Schema check; no raw notes found</td><td class="warn">Limited</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>2024 Pilot: Feasibility, Weak Shock</h2>
+      <div class="metrics">
+        <div class="metric"><strong>100,000</strong><span>SF CAD rows</span></div>
+        <div class="metric"><strong>64</strong><span>daily panel days</span></div>
+        <div class="metric"><strong>17.45%</strong><span>notes nonmissing</span></div>
+        <div class="metric"><strong>100%</strong><span>AQI merge rate</span></div>
+      </div>
+      <table>
+        <tr><th>Metric</th><th>Value</th></tr>
+        <tr><td>Date range</td><td>2024-01-01 to 2024-03-04</td></tr>
+        <tr><td>Structured DV calls</td><td>865</td></tr>
+        <tr><td>Notes-based DV calls</td><td>106</td></tr>
+        <tr><td>Combined DV calls</td><td>971</td></tr>
+        <tr><td>Main limitation</td><td>Only the first 100,000 calls of 2024; weak pollution variation.</td></tr>
+      </table>
+    </section>
+
+    <section>
+      <h2>2020 Smoke Extension: Stronger Exposure, Messy Reporting</h2>
+      <div class="metrics">
+        <div class="metric"><strong>128,437</strong><span>SF CAD rows</span></div>
+        <div class="metric"><strong>76</strong><span>daily panel days</span></div>
+        <div class="metric"><strong>223</strong><span>max AQI</span></div>
+        <div class="metric"><strong>8</strong><span>PM2.5 AQI &gt; 100 days</span></div>
+      </div>
+      <table>
+        <tr><th>Diagnostic</th><th>Value</th></tr>
+        <tr><td>Date range</td><td>2020-08-01 to 2020-10-15</td></tr>
+        <tr><td>Notes nonmissing rate</td><td>21.31%</td></tr>
+        <tr><td>Notes redacted/suppressed rate</td><td>2.84%</td></tr>
+        <tr><td>Structured DV calls</td><td>1,040</td></tr>
+        <tr><td>Notes-only DV calls</td><td>168</td></tr>
+        <tr><td>Combined DV calls</td><td>1,208</td></tr>
+        <tr><td>AQI merge rate</td><td>100%</td></tr>
+        <tr><td>PM2.5 AQI &gt; 50 days</td><td>48</td></tr>
+      </table>
+    </section>
+
+    <div class="grid">
+      <figure>
+        <img src="../../experiments/sf_2020-08-01_2020-10-15_wildfire_smoke/plots/sf_2020_smoke_event_plot.png" alt="SF 2020 wildfire smoke event plot">
+        <figcaption>Daily reported DV calls and AQI around the September 2020 wildfire-smoke episode.</figcaption>
+      </figure>
+      <figure>
+        <img src="../../experiments/sf_2020-08-01_2020-10-15_wildfire_smoke/plots/sf_2020_smoke_distribution.png" alt="SF 2020 smoke event mean DV call counts by phase">
+        <figcaption>Mean reported DV calls are lower during the smoke event window and higher afterward.</figcaption>
+      </figure>
+    </div>
+
+    <section>
+      <h2>Event-Window Means</h2>
+      <table>
+        <tr><th>Phase</th><th>Mean combined DV calls</th><th>Mean total CAD calls</th></tr>
+        <tr><td>Pre-event</td><td>15.35</td><td>1,675.38</td></tr>
+        <tr><td>Event window</td><td>14.40</td><td>1,613.00</td></tr>
+        <tr><td>Post-event</td><td>16.84</td><td>1,721.19</td></tr>
+      </table>
+      <p>The dip in both total and DV-related calls suggests reported-call volume may be suppressed during severe smoke. This should motivate reporting-rate models and normalization by total calls.</p>
+    </section>
+
+    <section>
+      <h2>Key Code Snippets</h2>
+      <h3>DV text classifier core</h3>
+      <pre><code>NEGATION_PATTERN = re.compile(
+    r'\\b(no dv|not dv|non-dv|non dv|no domestic|not domestic|'
+    r'unfounded dv|no domestic violence|not domestic violence|no ro|not ro)\\b',
+    re.IGNORECASE
+)
+
+DV_PATTERN = re.compile(
+    r'\\b(domestic|dv|husband|wife|boyfriend|girlfriend|ex[- ]boyfriend|'
+    r'ex[- ]girlfriend|spouse|intimate partner|family fight|family disturbance|'
+    r'family violence|domestic violence|domestic dispute|ro|ro violation|'
+    r'ro viol|restraining order|no-contact order|violated order)\\b',
+    re.IGNORECASE
+)</code></pre>
+      <h3>Required event flags</h3>
+      <pre><code>orange_sky_day = date == "2020-09-09"
+event_window = "2020-09-10" &lt;= date &lt;= "2020-09-14"
+relative_day = date - "2020-09-10"
+smoke_moderate_plus_day = (AQI &gt; 50) and (defining_parameter == "PM2.5")
+smoke_unhealthy_day = (AQI &gt; 100) and (defining_parameter == "PM2.5")</code></pre>
+      <h3>Reproducibility command</h3>
+      <pre><code>C:\\Users\\zhuyw\\anaconda3\\python.exe -m pytest pilot_911_dv/tests/</code></pre>
+    </section>
+
+    <section>
+      <h2>Open Brainstorming Questions</h2>
+      <ul>
+        <li>Should the outcome be reported DV calls, DV share of total calls, or day-of-week residualized DV calls?</li>
+        <li>How should a reporting-rate shock be separated from an incidence shock?</li>
+        <li>Should we use neighborhood, police district, or station-level exposure instead of county-level AQI?</li>
+        <li>What weather controls are essential for September 2020: heat, wind, humidity, visibility?</li>
+        <li>How should Labor Day and COVID-era restrictions be handled in the design?</li>
+        <li>Should `ro` keyword matches be manually validated or split into a separate restraining-order measure?</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Project Organization Rules</h2>
+      <table>
+        <tr><th>Layer</th><th>Purpose</th></tr>
+        <tr><td>`source_data/`</td><td>Canonical reusable raw downloads shared across experiments.</td></tr>
+        <tr><td>`experiments/`</td><td>Experiment-specific panels, plots, notebooks, metadata, and memos.</td></tr>
+        <tr><td>`agent_runs/`</td><td>Agent and subagent work logs, prompts, actions, validation, and open questions.</td></tr>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

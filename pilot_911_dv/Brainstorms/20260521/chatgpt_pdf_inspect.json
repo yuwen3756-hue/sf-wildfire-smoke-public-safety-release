@@ -1,0 +1,124 @@
+{
+  "source_path": "C:\\Users\\zhuyw\\OneDrive - Carleton University\\RA_Topic\\pilot_911_dv\\Brainstorms\\20260521\\ChatGPT - RA_2026 - 20260521.pdf",
+  "generated_at_utc": "2026-05-21T20:25:06.772986+00:00",
+  "page_count": 9,
+  "is_encrypted": false,
+  "needs_pass": false,
+  "metadata": {
+    "format": "PDF 1.6",
+    "title": "ChatGPT - RA_2026",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "Adobe HTML2PDF creator 2.0.08162018",
+    "producer": "Adobe HTML2PDF creator 2.0.08162018",
+    "creationDate": "D:20260521201111Z",
+    "modDate": "D:20260521201112Z",
+    "trapped": "",
+    "encryption": null
+  },
+  "low_text_pages": [],
+  "visual_review_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "text_length": 1770,
+      "image_count": 0,
+      "drawing_count": 35,
+      "block_count": 31,
+      "table_like_block_count": 1,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 2,
+      "text_length": 2424,
+      "image_count": 0,
+      "drawing_count": 22,
+      "block_count": 36,
+      "table_like_block_count": 1,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 3,
+      "text_length": 2391,
+      "image_count": 0,
+      "drawing_count": 11,
+      "block_count": 34,
+      "table_like_block_count": 1,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 4,
+      "text_length": 2262,
+      "image_count": 0,
+      "drawing_count": 2,
+      "block_count": 35,
+      "table_like_block_count": 1,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 5,
+      "text_length": 1018,
+      "image_count": 0,
+      "drawing_count": 58,
+      "block_count": 39,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 6,
+      "text_length": 2114,
+      "image_count": 0,
+      "drawing_count": 13,
+      "block_count": 38,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 7,
+      "text_length": 1933,
+      "image_count": 0,
+      "drawing_count": 20,
+      "block_count": 35,
+      "table_like_block_count": 1,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 8,
+      "text_length": 1486,
+      "image_count": 0,
+      "drawing_count": 30,
+      "block_count": 35,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 9,
+      "text_length": 949,
+      "image_count": 2,
+      "drawing_count": 37,
+      "block_count": 20,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    }
+  ]
+}

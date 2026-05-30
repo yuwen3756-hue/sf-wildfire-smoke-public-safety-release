@@ -1,0 +1,278 @@
+{
+  "main": {
+    "id": "353b77752d202d72",
+    "type": "split",
+    "children": [
+      {
+        "id": "945648ea5910da63",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9d725fb771842e7f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/index.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "index"
+            }
+          },
+          {
+            "id": "5f9fd47f340208f5",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "pilot_911_dv/Brainstorms/20260530/SFFD_EMS_Empirical_Reconciliation_Framework.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "SFFD_EMS_Empirical_Reconciliation_Framework"
+            }
+          },
+          {
+            "id": "7dee8781d542d649",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/01_full_cad_classification_and_workload_report.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "01_full_cad_classification_and_workload_report"
+            }
+          },
+          {
+            "id": "99d62b51008684a4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/02_methods_and_reproduction_guide.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "02_methods_and_reproduction_guide"
+            }
+          }
+        ],
+        "currentTab": 2
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "8705cdad198bc9fe",
+    "type": "split",
+    "children": [
+      {
+        "id": "e9e996156645cefb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "261be92e1b5379dc",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "91297bdb5829e3c7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "c90b7249718b0926",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f64e256da4e06e89",
+    "type": "split",
+    "children": [
+      {
+        "id": "247f7ec5bae4f335",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e1392b3ab7208f5a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Gemini_Deep_Research_1.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Gemini_Deep_Research_1 的反向链接列表"
+            }
+          },
+          {
+            "id": "b41eb3b9da26a277",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Gemini_Deep_Research_1.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Gemini_Deep_Research_1 的出链列表"
+            }
+          },
+          {
+            "id": "3d0cca2f69508384",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "cbf0bcc497675419",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "4ce2845ef28213ce",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Gemini_Deep_Research_1.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Gemini_Deep_Research_1 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "7dee8781d542d649",
+  "lastOpenFiles": [
+    "pilot_911_dv/memory/milestones/2026-05-30_webai_current_status_compact_pack_milestone.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/FILE_MANIFEST.json",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/EVIDENCE_MANIFEST.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/METHOD_AND_LANGUAGE_GUARDRAILS.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/CURRENT_STATUS_BRIEF.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/START_PROMPT.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/README.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/key_reports/01_full_cad_classification_and_workload_report.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/key_reports/sffd_ems_diagnostics_report.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/weather_context_summary.csv",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/hourly_saturation_summary.csv",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/ems_bundling_window_summary.csv",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/ems_reconciliation_window_summary.csv",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/context/knowledge_graph_snapshot.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/context/shared_webai_memory_snapshot.md",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/key_reports",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/context",
+    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact",
+    "pilot_911_dv/briefings/webai_context_packs",
+    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/validation.md",
+    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/README.md",
+    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/prompt.md",
+    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/open_questions.md",
+    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/files_changed.md",
+    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/actions.md",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/02_methods_and_reproduction_guide.md",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/01_full_cad_classification_and_workload_report.md",
+    "pilot_911_dv/memory/milestones/2026-05-30_weather_context_appendix_integration_milestone.md",
+    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/validation.md",
+    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/README.md",
+    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/prompt.md",
+    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/open_questions.md",
+    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/files_changed.md",
+    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/actions.md",
+    "pilot_911_dv/Brainstorms/20260530/SFFD_EMS_Empirical_Reconciliation_Framework.md",
+    "pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_sffd-ems-reconciliation/plots/hourly_combined_saturation_diagnostic.png",
+    "pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_sffd-ems-reconciliation/outputs/plots/hourly_combined_saturation_diagnostic.png",
+    "pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_sffd-ems-reconciliation/plots/scissors_infrastructure_control.png",
+    "pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_sffd-ems-reconciliation/outputs/plots/scissors_infrastructure_control.png",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/plots/smoke_aqi_regression_primary.png",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/plots/smoke_aqi_robustness_total_calls.png",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/plots/vscore_distribution.png",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/plots/smoke_aqi_regression_overview.png",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/plots/smoke_aqi_regression_appendix.png",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/plots/smoke_aqi_regression_controls.png"
+  ]
+}

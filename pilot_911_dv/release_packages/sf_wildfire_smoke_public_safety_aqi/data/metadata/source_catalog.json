@@ -1,0 +1,162 @@
+{
+  "package": "sf_wildfire_smoke_public_safety_aqi",
+  "version": "1.4.0",
+  "created_at": "2026-05-30T00:30:00Z",
+  "description": "Canonical catalog of Socrata source datasets used in the SF wildfire-smoke public-safety panel analysis. Each entry documents the dataset ID, landing page URL, analysis columns, dropped privacy fields, and temporal coverage range.",
+  "datasets": {
+    "cad_closed_calls": {
+      "name": "Police Department Incident Reports: 2018 to Present (Closed Calls for Service)",
+      "socrata_id": "2zdj-bwza",
+      "landing_page": "https://data.sfgov.org/Public-Safety/Police-Department-Incident-Reports-2018-to-Present/2zdj-bwza",
+      "description": "San Francisco CAD (Computer-Aided Dispatch) call-for-service records, public version with spatial redaction for sensitive calls (domestic violence, sexual assault, child abuse). Each row represents a call dispatched to or handled by SFPD. This is the primary operational-workload dataset used for the Orange Sky micro-dynamics analysis and the 2017-2021 historical panel.",
+      "temporal_coverage": {
+        "cached_range": "2017-01-01 to 2024-12-31",
+        "event_window_extract": "2020-08-11 to 2020-10-15",
+        "note": "The September 2020 Orange Sky event window includes a 30-day pre/post buffer around the core smoke dates (2020-09-10 to 2020-09-15)"
+      },
+      "key_analysis_columns": [
+        "cad_number",
+        "received_datetime",
+        "dispatch_datetime",
+        "onscene_datetime",
+        "close_datetime",
+        "call_type_original",
+        "call_type_original_desc",
+        "call_type_final",
+        "call_type_final_desc",
+        "priority_original",
+        "priority_final",
+        "disposition",
+        "onview_flag",
+        "supervisor_district",
+        "police_district"
+      ],
+      "columns_dropped_for_privacy": [
+        "call_type_original_notes",
+        "call_type_final_notes",
+        "address",
+        "intersection_name",
+        "latitude",
+        "longitude"
+      ],
+      "privacy_note": "Structured DV call counts are zero at the supervisor-district level because public Socrata CAD suppresses spatial identifiers (supervisor_district, police_district, coordinates) for calls classified under domestic violence, sexual assault, and child abuse. DV analysis requires city-wide aggregates or access to unredacted administrative data."
+    },
+    "sfpd_incident_reports": {
+      "name": "Police Department Incident Reports: 2018 to Present",
+      "socrata_id": "wg3w-h783",
+      "landing_page": "https://data.sfgov.org/Public-Safety/Police-Department-Incident-Reports-2018-to-Present/wg3w-h783",
+      "description": "SFPD officer-filed incident reports documenting crimes, arrests, and investigations. Unlike CAD data (which records dispatch events), incident reports represent documented crimes after investigation. This layer is sparser than CAD—not every CAD call results in an incident report, and incident reports may amalgamate multiple related CAD events. Used as a triangulating data source in the regression analysis (incidents panel with 4 event windows).",
+      "temporal_coverage": {
+        "cached_range": "2018-01-01 to 2024-12-31",
+        "event_window_extract": "2020-08-11 to 2020-10-15",
+        "note": "Incident panel regression uses 4 events with wider pre/post buffers (Camp Fire, Orange Sky, Re-burn Smoke, Dixie/Caldor)"
+      },
+      "key_analysis_columns": [
+        "incident_datetime",
+        "incident_date",
+        "incident_time",
+        "report_datetime",
+        "incident_category",
+        "incident_subcategory",
+        "incident_code",
+        "report_type_code",
+        "report_type_description",
+        "supervisor_district",
+        "police_district",
+        "resolution"
+      ],
+      "columns_dropped_for_privacy": [
+        "incident_description",
+        "intersection",
+        "latitude",
+        "longitude",
+        "row_id",
+        "incident_number",
+        "cad_number",
+        "incident_id"
+      ],
+      "privacy_note": "Incident descriptions and spatial coordinates are dropped. Incident identifiers (incident_number, cad_number, incident_id) are dropped or replaced with stable hashed IDs in released extracts."
+    },
+    "ripa_stop_data": {
+      "name": "SFPD RIPA (Racial and Identity Profiling Act) Stop Data",
+      "socrata_id": "ubqf-aqzw",
+      "landing_page": "https://data.sfgov.org/Public-Safety/RIPA-Stop-Data/ubqf-aqzw",
+      "description": "Officer-initiated police stops documented under California's Racial and Identity Profiling Act (AB 953). Records include stop-level demographics, perceived race/ethnicity, reason for stop, and outcome (warning, citation, arrest). Used as a triangulating data layer in the regression analysis (stops panel with 4 event windows) to examine whether police-initiated stops change during smoke events.",
+      "temporal_coverage": {
+        "cached_range": "2018-07-01 to 2024-12-31",
+        "event_window_extract": "2020-08-11 to 2020-10-15",
+        "note": "RIPA stops panel regression uses 4 events (Camp Fire, Orange Sky, Re-burn Smoke, Dixie/Caldor)"
+      },
+      "key_analysis_columns": [
+        "stop_datetime",
+        "duration_of_stop",
+        "is_stop_response_to_call",
+        "district",
+        "perceived_race_ethnicity",
+        "perceived_gender",
+        "perceived_age",
+        "reason_for_stop",
+        "stop_result",
+        "stop_type"
+      ],
+      "columns_dropped_for_privacy": [
+        "doj_record_id",
+        "person_number",
+        "unique_identifier",
+        "location",
+        "officer_id"
+      ],
+      "privacy_note": "Direct stop and person identifiers are dropped. Location field (which may contain street-level detail) is dropped. Only structured, aggregate-safe fields are retained."
+    },
+    "use_of_force": {
+      "name": "Police Department Use of Force",
+      "socrata_id": "hrt5-562g",
+      "landing_page": "https://data.sfgov.org/Public-Safety/Police-Department-Use-of-Force/hrt5-562g",
+      "description": "SFPD use-of-force incidents documented per departmental policy. Records include date, district, force type (e.g., takedown, firearm, chemical agent), and subject/officer demographics. Use-of-force events are rare—approximately 160 records in the 2020 Orange Sky window—and are included as a triangulating data layer for completeness rather than for standalone statistical analysis.",
+      "temporal_coverage": {
+        "cached_range": "2016-01-01 to 2024-12-31",
+        "event_window_extract": "2020-08-11 to 2020-10-15",
+        "note": "Use-of-force records are too sparse for district-level panel regression. Included for transparency and full-data reproducibility."
+      },
+      "key_analysis_columns": [
+        "uof_date",
+        "incident_date",
+        "district",
+        "force_type",
+        "force_effective",
+        "subject_race",
+        "subject_gender",
+        "officer_race",
+        "officer_gender",
+        "disposition"
+      ],
+      "columns_dropped_for_privacy": [
+        "officer_name",
+        "officer_id",
+        "incident_number",
+        "incident_id",
+        "cad_number",
+        "report_number",
+        "location",
+        "subject_name",
+        "subject_id",
+        "incident_description"
+      ],
+      "privacy_note": "Officer names, officer IDs, subject identifiers, incident identifiers, exact locations, and free-text description fields are dropped. Only date, district, broad force category, and aggregate-safe demographic fields are retained."
+    }
+  },
+  "cross_references": {
+    "aqi_source": {
+      "provider": "US EPA AirNow",
+      "dataset": "daily_aqi_by_county",
+      "landing_page": "https://www.airnow.gov/",
+      "description": "Daily county-level PM2.5 AQI measurements for San Francisco County (FIPS code 075), used to construct the 3-bin smoke exposure variable (clean/moderate, severe, extreme)."
+    },
+    "noaa_weather": {
+      "provider": "NOAA NCEI",
+      "station": "SFO Airport (USW00023234)",
+      "landing_page": "https://www.ncdc.noaa.gov/cdo-web/",
+      "description": "Daily temperature, precipitation, and wind speed from the SFO Airport weather station, used in Model C robustness specifications."
+    }
+  }
+}

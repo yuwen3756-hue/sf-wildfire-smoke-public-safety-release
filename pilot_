@@ -1,0 +1,270 @@
+"""Build script to create all library modules for Pass 2 refactoring.
+
+Run: C:\Users\zhuyw\anaconda3\python.exe src/_build_library_modules.py
+"""
+import os, pathlib
+
+BASE = pathlib.Path(__file__).resolve().parent  # src/
+
+# ── smoke_aqi modules ──────────────────────────────────────────────
+SA = BASE / "smoke_aqi"
+SA.mkdir(exist_ok=True)
+
+# __init__.py
+with open(SA / "__init__.py", "w", encoding="utf-8") as f:
+    f.write('"""smoke_aqi: AQI & Panel Regressions library."""\n')
+
+# source_registry.py
+with open(SA / "source_registry.py", "w", encoding="utf-8") as f:
+    f.write("""\"\"\"Source registry: Socrata IDs, URLs, query params, and cache paths.\"\"\"
+from pathlib import Path
+import os
+
+_SOURCE_DATA_ROOT = Path(os.environ.get("SOURCE_DATA_ROOT", Path(__file__).resolve().parents[2] / "pilot_911_dv" / "source_data"))
+
+SOURCES = {
+    "epa_daily_aqi": {"cache_paths": {"archive_root": _SOURCE_DATA_ROOT / "epa_aqi" / "daily_aqi_by_county"}},
+    "socrata_cad": {"socrata_id": "2zdj-bwza", "cache_paths": {"root": _SOURCE_DATA_ROOT / "socrata" / "sf_2zdj-bwza"}, "query_params": {"date_column": "received_datetime"}},
+}
+
+FIRST_ORDER_CLASS_MAP = {"DOMESTIC DISTURBANCE": "domestic_family_conflict", "ASSAULT": "assault_threat_fight", "WEAPON": "weapons_violence_public_safety", "WELFARE CHECK": "welfare_mental_health", "MEDICAL": "medical_ems", "FIRE": "fire_smoke_hazard", "TRAFFIC COLLISION": "traffic_vehicle", "THEFT": "theft_property", "NOISE": "noise_nuisance", "ALARM": "alarm", "SUSPICIOUS": "suspicious", "MISSING PERSON": "missing_person_child_custody", "CIVIL": "civil_standby", "ADMINISTRATIVE": "administrative", "DOMESTIC DISTURBANCE DV": "domestic_family_conflict", "DOMESTIC VIOLENCE DV": "domestic_family_conflict", "FAMILY DISTURBANCE": "domestic_family_conflict", "CHILD CUSTODY DISPUTE": "domestic_family_conflict", "RESTRAINING ORDER VIOL": "domestic_family_conflict", "BATTERY": "assault_threat_fight", "FIGHT NO WEAPON": "assault_threat_fight", "FIGHT W/ WEAPON": "assault_threat_fight", "THREATS": "assault_threat_fight", "BRANDISHING A WEAPON": "assault_threat_fight", "WEAPONS OFFENSE": "weapons_violence_public_safety", "SHOOTING": "weapons_violence_public_safety", "SHOTS FIRED": "weapons_violence_public_safety", "PERSON WITH A GUN": "weapons_violence_public_safety", "ROBBERY": "weapons_violence_public_safety", "HOMICIDE": "weapons_violence_public_safety", "MENTAL HEALTH": "welfare_mental_health", "PSYCHIATRIC": "welfare_mental_health", "SUICIDE": "welfare_mental_health", "SUICIDAL": "welfare_mental_health", "5150": "welfare_mental_health", "PUBLIC ASSIST": "welfare_mental_health", "ASSIST PUBLIC": "welfare_mental_health", "INJURED PERSON": "medical_ems", "AMBULANCE": "medical_ems", "SMOKE": "fire_smoke_hazard", "HAZARD": "fire_smoke_hazard", "HAZMAT": "fire_smoke_hazard", "GAS LEAK": "fire_smoke_hazard", "TRAFFIC ACCIDENT": "traffic_vehicle", "TRAFFIC STOP": "traffic_vehicle", "TRAFFIC VIOLATION": "traffic_vehicle", "HIT AND RUN": "traffic_vehicle", "VEHICLE": "traffic_vehicle", "STOLEN VEHICLE": "traffic_vehicle", "RECOVERED VEHICLE": "traffic_vehicle", "BURGLARY": "theft_property", "LARCENY": "theft_property", "STOLEN PROPERTY": "theft_property", "VANDALISM": "theft_property", "GRAFFITI": "theft_property", "TRESPASSER": "theft_property", "NOISE COMPLAINT": "noise_nuisance", "DISTURBANCE": "noise_nuisance", "LOUD": "noise_nuisance", "BURGLAR ALARM": "alarm", "FIRE ALARM": "alarm", "PANIC ALARM": "alarm", "SUSPICIOUS PERSON": "suspicious", "SUSPICIOUS VEHICLE": "suspicious", "SUSPICIOUS OCCURRENCE": "suspicious", "MISSING JUVENILE": "missing_person_child_custody", "RUNAWAY": "missing_person_child_custody", "CIVIL STANDBY": "civil_standby", "CITIZEN STANDBY": "civil_standby", "CIVIL DISPUTE": "civil_standby", "LANDLORD TENANT": "civil_standby", "ADMIN": "administrative", "REPORT": "administrative", "FOLLOW UP": "administrative", "INFORMATION": "administrative", "MESSAGE": "administrative"}
+
+HIGH_DISCRETION_CLASSES = {"domestic_family_conflict", "welfare_mental_health", "noise_nuisance", "suspicious", "civil_standby", "missing_person_child_custody"}
+
+EXPECTED_CLASS_COLUMNS = sorted(set(FIRST_ORDER_CLASS_MAP.values()))
+
+UNCLASSIFIABLE_PATTERNS = [r"^\\\\d{3}[A-Z]?$", r"^[A-Z]{1,3}$"]
+
+def get_source_root(): return _SOURCE_DATA_ROOT
+def get_socrata_cache_root(dataset_id: str): return _SOURCE_DATA_ROOT / "socrata" / dataset_id
+def get_noaa_cache_root(): 
+    p = _SOURCE_DATA_ROOT / "noaa_weather" / "USW00023234"
+    return p if p.exists() else None
+""")
+
+# socrata_client.py
+with open(SA / "socrata_client.py", "w", encoding="utf-8") as f:
+    f.write('''"""Cache-first Socrata JSON loader."""
+import json
+from pathlib import Path
+from typing import Optional
+import pandas as pd
+from .source_registry import SOURCES
+
+def load_socrata_cache(dataset: str, start_date: Optional[str] = None, end_date: Optional[str] = None, *, cache_root: Optional[Path] = None) -> pd.DataFrame:
+    registry_key = f"socrata_{dataset}"
+    if registry_key not in SOURCES:
+        raise KeyError(f"Unknown dataset: {dataset!r}")
+    entry = SOURCES[registry_key]
+    root = cache_root or entry["cache_paths"]["root"]
+    if not root.exists():
+        return pd.DataFrame()
+    json_files = sorted(root.rglob("*.json"))
+    if not json_files:
+        return pd.DataFrame()
+    parts = []
+    for jf in json_files:
+        try:
+            with open(jf, "r", encoding="utf-8") as fh:
+                data = json.load(fh)
+            if isinstance(data, list):
+                parts.append(pd.DataFrame(data))
+        except Exception:
+            continue
+    if not parts:
+        return pd.DataFrame()
+    df = pd.concat(parts, ignore_index=True)
+    date_col = entry["query_params"].get("date_column")
+    if date_col and date_col in df.columns and (start_date or end_date):
+        df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
+        if start_date:
+            df = df[df[date_col] >= pd.Timestamp(start_date)]
+        if end_date:
+            df = df[df[date_col] <= pd.Timestamp(end_date)]
+    return df
+''')
+
+# exposure_bins.py
+with open(SA / "exposure_bins.py", "w", encoding="utf-8") as f:
+    f.write("""\"\"\"EPA AQI loading and exposure bin assignment.\"\"\"
+import zipfile
+from pathlib import Path
+from typing import Optional, Sequence
+import numpy as np
+import pandas as pd
+from .source_registry import SOURCES
+
+def _find_column(df, candidates):
+    for c in candidates:
+        if c in df.columns:
+            return c
+    return None
+
+def load_epa_aqi(county_code="075", state_label="CALIFORNIA", years=None):
+    if years is None:
+        years = list(range(2017, 2025))
+    entry = SOURCES["epa_daily_aqi"]
+    archive_root = entry["cache_paths"]["archive_root"]
+    records = []
+    for year in years:
+        zip_path = archive_root / str(year) / f"daily_aqi_by_county_{year}.zip"
+        if not zip_path.exists():
+            continue
+        try:
+            with zipfile.ZipFile(zip_path, "r") as z:
+                csv_name = f"daily_aqi_by_county_{year}.csv"
+                if csv_name not in z.namelist():
+                    alt = [n for n in z.namelist() if "daily_aqi" in n and n.endswith(".csv")]
+                    csv_name = alt[0] if alt else csv_name
+                with z.open(csv_name) as fh:
+                    df_year = pd.read_csv(fh, low_memory=False)
+        except Exception as e:
+            print(f"  [EPA] ERROR {zip_path}: {e}")
+            continue
+        county_col = _find_column(df_year, ["county Name", "County Name", "county_name", "county", "County"])
+        state_col = _find_column(df_year, ["State Name", "State Name", "state_name", "state", "State"])
+        if state_col and county_col:
+            mask = (df_year[state_col].astype(str).str.upper().str.contains(state_label.upper(), na=False) & df_year[county_col].astype(str).str.upper().str.contains("SAN FRANCISCO", na=False))
+        elif "County Code" in df_year.columns:
+            mask = df_year["County Code"].astype(str) == county_code
+        else:
+            continue
+        df_sf = df_year[mask].copy()
+        if len(df_sf) == 0:
+            continue
+        date_col = _find_column(df_sf, ["Date", "date", "Date Local"])
+        if date_col:
+            df_sf["date"] = pd.to_datetime(df_sf[date_col]).dt.normalize()
+        param_col = _find_column(df_sf, ["Defining Parameter", "defining_parameter", "Parameter"])
+        aqi_col = _find_column(df_sf, ["AQI", "aqi"])
+        pm25 = df_sf[df_sf[param_col] == "PM2.5"].copy() if param_col else df_sf.copy()
+        if aqi_col:
+            pm25["aqi"] = pd.to_numeric(pm25[aqi_col], errors="coerce")
+        pm25 = pm25[["date", "aqi"]].drop_duplicates(subset=["date"]).dropna(subset=["aqi"])
+        pm25["year"] = year
+        records.append(pm25)
+    if not records:
+        raise RuntimeError("No EPA AQI data found")
+    df = pd.concat(records, ignore_index=True).sort_values("date").reset_index(drop=True)
+    full_dr = pd.date_range(start=df["date"].min(), end=df["date"].max(), freq="D")
+    df = df.set_index("date").reindex(full_dr).reset_index().rename(columns={"index": "date"})
+    df["year"] = df["date"].dt.year
+    return df
+
+def load_epa_aqi_sf():
+    return load_epa_aqi()
+
+def assign_exposure_bins(aqi_df, aqi_col="aqi", bin_labels=None, thresholds=None):
+    df = aqi_df.copy()
+    if bin_labels is None:
+        bin_labels = ["aqi_missing", "clean_moderate", "moderate_smoke_usg", "severe_smoke_unhealthy", "extreme_smoke"]
+    if thresholds is None:
+        thresholds = [100, 150, 200]
+    if len(bin_labels) != 5:
+        raise ValueError(f"bin_labels must have 5 elements, got {len(bin_labels)}")
+    t0, t1, t2 = thresholds
+    conditions = [df[aqi_col].isna(), df[aqi_col] <= t0, (df[aqi_col] >= t0 + 1) & (df[aqi_col] <= t1), (df[aqi_col] >= t1 + 1) & (df[aqi_col] <= t2), df[aqi_col] > t2]
+    df["aqi_bin"] = np.select(conditions, bin_labels, default=bin_labels[0])
+    df["is_clean"] = (df["aqi_bin"] == bin_labels[1]).astype(int)
+    df["is_moderate_smoke"] = (df["aqi_bin"] == bin_labels[2]).astype(int)
+    df["is_severe_smoke"] = (df["aqi_bin"] == bin_labels[3]).astype(int)
+    df["is_extreme_smoke"] = (df["aqi_bin"] == bin_labels[4]).astype(int)
+    df["aqi_clean"] = df[aqi_col].fillna(0).clip(upper=t0)
+    df["aqi_over_100"] = (df[aqi_col] - t0).clip(lower=0)
+    return df
+""")
+
+print("smoke_aqi core modules done.")
+print(f"Files: {sorted(os.listdir(SA))}")
+""")
+
+with open(SA / "exposure_bins.py", "w", encoding="utf-8") as f:
+    f.write("""\"\"\"EPA AQI loading and exposure bin assignment.\"\"\"
+import zipfile
+from pathlib import Path
+from typing import Optional, Sequence
+import numpy as np
+import pandas as pd
+from .source_registry import SOURCES
+
+def _find_column(df, candidates):
+    for c in candidates:
+        if c in df.columns:
+            return c
+    return None
+
+def load_epa_aqi(county_code="075", state_label="CALIFORNIA", years=None):
+    if years is None:
+        years = list(range(2017, 2025))
+    entry = SOURCES["epa_daily_aqi"]
+    archive_root = entry["cache_paths"]["archive_root"]
+    records = []
+    for year in years:
+        zip_path = archive_root / str(year) / f"daily_aqi_by_county_{year}.zip"
+        if not zip_path.exists():
+            continue
+        try:
+            with zipfile.ZipFile(zip_path, "r") as z:
+                csv_name = f"daily_aqi_by_county_{year}.csv"
+                if csv_name not in z.namelist():
+                    alt = [n for n in z.namelist() if "daily_aqi" in n and n.endswith(".csv")]
+                    csv_name = alt[0] if alt else csv_name
+                with z.open(csv_name) as fh:
+                    df_year = pd.read_csv(fh, low_memory=False)
+        except Exception as e:
+            print(f"  [EPA] ERROR {zip_path}: {e}")
+            continue
+        county_col = _find_column(df_year, ["county Name", "County Name", "county_name", "county", "County"])
+        state_col = _find_column(df_year, ["State Name", "State Name", "state_name", "state", "State"])
+        if state_col and county_col:
+            mask = (df_year[state_col].astype(str).str.upper().str.contains(state_label.upper(), na=False) & df_year[county_col].astype(str).str.upper().str.contains("SAN FRANCISCO", na=False))
+        elif "County Code" in df_year.columns:
+            mask = df_year["County Code"].astype(str) == county_code
+        else:
+            continue
+        df_sf = df_year[mask].copy()
+        if len(df_sf) == 0:
+            continue
+        date_col = _find_column(df_sf, ["Date", "date", "Date Local"])
+        if date_col:
+            df_sf["date"] = pd.to_datetime(df_sf[date_col]).dt.normalize()
+        param_col = _find_column(df_sf, ["Defining Parameter", "defining_parameter", "Parameter"])
+        aqi_col = _find_column(df_sf, ["AQI", "aqi"])
+        pm25 = df_sf[df_sf[param_col] == "PM2.5"].copy() if param_col else df_sf.copy()
+        if aqi_col:
+            pm25["aqi"] = pd.to_numeric(pm25[aqi_col], errors="coerce")
+        pm25 = pm25[["date", "aqi"]].drop_duplicates(subset=["date"]).dropna(subset=["aqi"])
+        pm25["year"] = year
+        records.append(pm25)
+    if not records:
+        raise RuntimeError("No EPA AQI data found")
+    df = pd.concat(records, ignore_index=True).sort_values("date").reset_index(drop=True)
+    full_dr = pd.date_range(start=df["date"].min(), end=df["date"].max(), freq="D")
+    df = df.set_index("date").reindex(full_dr).reset_index().rename(columns={"index": "date"})
+    df["year"] = df["date"].dt.year
+    return df
+
+def load_epa_aqi_sf():
+    return load_epa_aqi()
+
+def assign_exposure_bins(aqi_df, aqi_col="aqi", bin_labels=None, thresholds=None):
+    df = aqi_df.copy()
+    if bin_labels is None:
+        bin_labels = ["aqi_missing", "clean_moderate", "moderate_smoke_usg", "severe_smoke_unhealthy", "extreme_smoke"]
+    if thresholds is None:
+        thresholds = [100, 150, 200]
+    if len(bin_labels) != 5:
+        raise ValueError(f"bin_labels must have 5 elements, got {len(bin_labels)}")
+    t0, t1, t2 = thresholds
+    conditions = [df[aqi_col].isna(), df[aqi_col] <= t0, (df[aqi_col] >= t0 + 1) & (df[aqi_col] <= t1), (df[aqi_col] >= t1 + 1) & (df[aqi_col] <= t2), df[aqi_col] > t2]
+    df["aqi_bin"] = np.select(conditions, bin_labels, default=bin_labels[0])
+    df["is_clean"] = (df["aqi_bin"] == bin_labels[1]).astype(int)
+    df["is_moderate_smoke"] = (df["aqi_bin"] == bin_labels[2]).astype(int)
+    df["is_severe_smoke"] = (df["aqi_bin"] == bin_labels[3]).astype(int)
+    df["is_extreme_smoke"] = (df["aqi_bin"] == bin_labels[4]).astype(int)
+    df["aqi_clean"] = df[aqi_col].fillna(0).clip(upper=t0)
+    df["aqi_over_100"] = (df[aqi_col] - t0).clip(lower=0)
+    return df
+""")
+
+print(f"smoke_aqi files: {sorted(os.listdir(SA))}")

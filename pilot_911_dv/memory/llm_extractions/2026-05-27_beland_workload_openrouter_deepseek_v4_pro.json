@@ -1,0 +1,71 @@
+{
+  "created_at_utc": "2026-05-27T08:08:33.405392+00:00",
+  "model": "deepseek/deepseek-v4-pro",
+  "provider_routing": {
+    "sort": "price"
+  },
+  "usage": {
+    "prompt_tokens": 2649,
+    "completion_tokens": 2482,
+    "total_tokens": 5131,
+    "cost": 0.002207335,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 2560,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.002207335,
+      "upstream_inference_prompt_cost": 4.7995e-05,
+      "upstream_inference_completions_cost": 0.00215934
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 1243,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "result": {
+    "anchor_title": "Beland Police Workload Anchor: Air Pollution and Public Safety Production",
+    "source_type": "Image-based PDF presentation",
+    "central_frame": "Air pollution alters police workload, deployment, and responsiveness, reframing reported DV-related calls as emergency-response system outputs under potential operational stress.",
+    "key_claims": [
+      "Higher PM2.5 bins are associated with fewer police stops and deployed officers/units.",
+      "Pollution reduces geographic coverage (fewer districts with stops).",
+      "Response times lengthen under higher pollution bins.",
+      "Higher recorded crime outcomes under pollution are consistent with measurement effects rather than true crime increases.",
+      "Structured-code DV measurement misses DV-related context, especially hidden in call types like FIGHT NO WEAPON.",
+      "NLP augmentation identifies additional reported DV-related records but does not resolve mixed event-window patterns alone.",
+      "Operational stress and measurement friction are more plausible explanatory frames than pure behavioral shifts."
+    ],
+    "project_connections": [
+      "Reframes the pilot_911_dv project from a smoke-DV behavioral question to an emergency-response measurement problem.",
+      "Motivates the workload-and-measurement pack for Orange Sky to test operational stress and call documentation changes.",
+      "Connects to NLP efforts by highlighting call-type substitution and the need for text-augmented DV measures.",
+      "Grounds the project's cautious interpretation language (e.g., 'reported-call measure', 'measurement friction')."
+    ],
+    "hypotheses": [
+      "Operational Stress Hypothesis: Severe smoke increases workload, shifts call composition, slows response, and reduces documentation richness.",
+      "Measurement Friction Hypothesis: Reported DV-related calls are filtered through caller ability, dispatcher documentation, coding, text availability, and redaction.",
+      "Call-Type Substitution Hypothesis: DV-related context may be hidden inside broad call types (e.g., FIGHT NO WEAPON), detectable with NLP."
+    ],
+    "measurement_implications": [
+      "Reported DV-related calls cannot be treated as pure behavioral outcomes; they are produced by a workload- and documentation-dependent system.",
+      "Structured-code measures alone undercount DV context; NLP can identify hidden cases but only conditional on text availability and model confidence.",
+      "Workload proxies (total calls, response times, note lengths) are essential for interpreting any reported DV patterns.",
+      "Call-type substitution diagnostics (especially FIGHT NO WEAPON) offer a cost-effective measurement expansion."
+    ],
+    "caveats": [
+      "No causal claims about true DV incidence, victim behavior, or police exhaustion.",
+      "NLP-added positives are conditional on classified text; missing and not-classifiable records must be tracked separately.",
+      "Observation is always a reported-call measure, never a direct behavioral outcome.",
+      "The Beland anchor itself does not establish causality; it reports associations under a fixed-effects design."
+    ],
+    "next_experiment_suggestions": [
+      "Build Orange Sky workload-and-measurement pack (2020-09-10 to 2020-09-15) with call volume, agency/priority mix, response/closure delays, text availability, note-length proxies, multiple DV measures (structured, keyword, NLP), and call-type substitution diagnostics."
+    ],
+    "memory_note_markdown": "# Beland Police Workload Anchor\n\n## Source\n- Type: Image-based PDF presentation (`beland ppt_260521_164810.pdf`)\n- Rendered pages stored in `pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/`\n\n## Central Finding\nAir pollution (PM2.5) is associated with changes in police activity and public safety production, including:\n- Fewer total stops\n- Reduced geographic coverage\n- Fewer units/officers deployed\n- Longer response times\n- Higher recorded crime outcomes (suggesting measurement effects rather than true crime increases)\n\n## Relevance to pilot_911_dv\nThis anchor reframes the project from a narrow smoke-DV reported-call question into a broader emergency-response measurement question. Wildfire-smoke days may alter the system in which DV-related calls are reported, documented, and classified. Reported calls are produced through dispatch and police workload channels, not solely through civilian behavior.\n\n## Key Hypotheses Motivated\n1. **Operational Stress Hypothesis**: Severe smoke increases workload, shifts call composition, slows response, and reduces documentation quality.\n2. **Measurement Friction Hypothesis**: Reported DV-related calls are filtered through caller ability, dispatcher documentation, coding, text availability, and redaction.\n3. **Call-Type Substitution Hypothesis**: DV-related context may be hidden inside broad call types like `FIGHT NO WEAPON`, which NLP can help uncover.\n\n## Measurement Implications\n- NLP-assisted measurement can identify hidden DV context, but positive labels are conditional on text availability and model confidence.\n- Structured codes alone miss a portion of DV-related calls, especially in `FIGHT NO WEAPON`.\n- Workload and documentation proxies (call volume, response times, note lengths) are essential to interpret any reported DV patterns.\n\n## Caveats\n- No causal claims about true DV incidence or victim behavior.\n- NLP augmentation does not prove hidden DV or resolve mixed event-window patterns; it measures under-detection in the reporting system.\n- Always treat DV-related outcomes as reported-call measures, not behavioral outcomes.\n\n## Recommended Next Experiment\nBuild an Orange Sky workload-and-measurement pack (`sf_2020-09-10_2020-09-15_orange-sky-police-workload-measurement`) with core outcomes: total calls, agency/priority mix, response/closure delays, text availability, note-length proxies, multiple DV measures (structured, keyword, NLP), and call-type substitution diagnostics for `FIGHT NO WEAPON`."
+  }
+}

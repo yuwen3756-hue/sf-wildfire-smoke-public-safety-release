@@ -1,0 +1,74 @@
+{
+  "created_at_utc": "2026-05-27T09:15:04.672408+00:00",
+  "model": "deepseek/deepseek-v4-pro",
+  "provider_routing": {
+    "sort": "price"
+  },
+  "usage": {
+    "prompt_tokens": 26487,
+    "completion_tokens": 1715,
+    "total_tokens": 28202,
+    "cost": 0.013013895,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.013013895,
+      "upstream_inference_prompt_cost": 0.011521845,
+      "upstream_inference_completions_cost": 0.00149205
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 295,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "result": {
+    "anchor_title": "Beland Police Workload Anchor",
+    "source_type": "synthesized research memory from project documents",
+    "central_frame": "Wildfire-smoke days may change the emergency-response environment in which reported DV-related calls are made, documented, classified, and handled.",
+    "key_claims": [
+      "Reported DV-related calls exhibit a dip/rebound pattern during severe SF smoke events.",
+      "Structured dispatch codes under-detect DV-related context; NLP-augmented measurement identifies additional reported DV-related records, especially in broad call types like FIGHT NO WEAPON.",
+      "Text availability and redaction rates are relatively stable across smoke-event windows, supporting measurement validity for window-based comparisons.",
+      "Cross-event patterns are mixed, with strong placebo concerns, indicating no consistent smoke-related signal in reported DV calls.",
+      "The emergency-response system may experience operational stress during smoke events, affecting call documentation and classification."
+    ],
+    "project_connections": [
+      "Extends Beland’s pollution-policing framework by constructing a text-enhanced DV outcome within 911 demand.",
+      "Directly informs SF experiments: 2024 AQI Pilot, 2020 Orange Sky Pilot, and 2017-2024 Validity Pack v2.",
+      "NLP marginal-value trial supplements the Orange Sky event with model-assisted labels, revealing under-detection but not resolving the mixed pattern.",
+      "Measurement Validity Pack v2 provides text-availability diagnostics, domestic-specificity regression, and placebo checks."
+    ],
+    "hypotheses": [
+      "Operational Stress Hypothesis: Severe smoke increases public-safety workload, shifting call composition and reducing documentation richness, affecting reported-call measures without changing true incidence.",
+      "Measurement Friction Hypothesis: Reported DV-related calls are filtered through caller ability, dispatcher documentation, police workload, structured coding, text availability, and redaction, making NLP a diagnostic tool.",
+      "Call-Type Substitution Hypothesis: Some DV-related context appears under broad dispatch categories like FIGHT NO WEAPON, which NLP can partially recover."
+    ],
+    "measurement_implications": [
+      "Missing public notes must never be coded as non-DV; they represent unobserved text, not absence of DV language.",
+      "Text availability and redaction rates should be first-class diagnostics before interpreting NLP-augmented measures.",
+      "Multiple DV outcomes (code-only, text-only, combined, augmented, DV share) should be reported to capture different aspects of measurement.",
+      "Placebo designs and domestic-specificity tests are essential to assess whether observed patterns are distinguishable from noise."
+    ],
+    "caveats": [
+      "All outcomes are reported calls for service, not true DV incidence; causal language is avoided.",
+      "COVID-era mobility and behavior confound the 2020 events; separate or controlled analysis needed.",
+      "County-level AQI may not capture fine-grained smoke exposure; station-level PM2.5 and visibility measures pending.",
+      "NLP classification is conditional on text availability; unclassifiable records reduce coverage and may introduce selection bias.",
+      "Placebo checks show widespread dispersion, suggesting ordinary day-to-day variation rather than a systematic smoke effect."
+    ],
+    "next_experiment_suggestions": [
+      "Build an Orange Sky workload-and-measurement pack: assess total CAD calls, agency/priority mix, response/closure delays, text availability, note-length proxies, and call-type substitution diagnostics.",
+      "Scale NLP classification across full event and placebo windows for the Orange Sky event, then rerun the validity matrix.",
+      "Implement SF Measurement Validity Pack v2 upgrades: matched day-of-week and same-calendar placebo windows, V-score sensitivity, cumulative outcomes, and stacked domestic-specificity regression.",
+      "Separate 2020 events with COVID-era controls or treat as case study.",
+      "Upgrade exposure to station-level PM2.5 and incorporate visibility/smoke salience measures before causal interpretation."
+    ],
+    "memory_note_markdown": "# Memory Note: Smoke-Event Reporting and Measurement in 911/DV Data\n\n## Anchor\n[[anchors/beland_police_workload_anchor|Beland Police Workload Anchor]] — Wildfire smoke may stress the emergency-response system, altering how reported DV-related calls are documented and classified.\n\n## Key Claims\n- Reported DV-related calls dip during SF smoke events and rebound afterward.\n- Structured dispatch codes under-detect DV; NLP-augmented measures recover additional reports, especially from `FIGHT NO WEAPON`.\n- Text availability and redaction are stable across windows, supporting measurement validity.\n- Cross-event patterns are mixed with strong placebo overlap; no consistent smoke signal.\n\n## Project Connections\n- Extends Beland’s pollution-policing design to a text-enhanced DV outcome.\n- Directly underpins SF pilots (2024 AQI, 2020 Orange Sky) and the 2017–2024 Validity Pack v2.\n- NLP trial adds `166` positive records but does not alter the dip/rebound pattern.\n\n## Hypotheses\n1. **Operational Stress**: Heavy smoke strains police workload, affecting call documentation.\n2. **Measurement Friction**: DV reporting is filtered through caller, dispatcher, and coding layers.\n3. **Call-Type Substitution**: Hidden DV context migrates to broad categories like `FIGHT NO WEAPON`.\n\n## Measurement Rules\n- Missing notes ≠ non-DV; never code absence as negative.\n- Always report text availability and redaction rates alongside NLP outcomes.\n- Use multiple measures: code-only, text-only, combined, augmented, DV share.\n\n## Caveats\n- All outcomes are reported calls, not true DV incidence; no causal claims.\n- 2020 events confounded by COVID; separate or control.\n- County AQI is coarse; station-level PM2.5 and visibility needed for causal designs.\n- NLP limited to ~46% of text-available records in trial; coverage varies.\n- Placebo windows show similar dips, indicating ordinary variation.\n\n## Next Steps\n1. **Orange Sky Workload Pack**: CAD volume, priority, delays, note-length, `FIGHT NO WEAPON` diagnostics.\n2. **Scale NLP** on Orange Sky event+placebo windows; rerun validity matrix.\n3. **Validity Pack v2 Enhancements**: Matched placebos, V-score sensitivity, cumulative tests, domestic-specificity regression.\n4. **Exposure Upgrade**: Station PM2.5, visibility, weather controls before any causal framing.\n\n> Use language: *reported-call measure*, *operational stress*, *measurement friction*, *event-window comparison*. Avoid *true DV incidence*, *smoke caused DV*."
+  }
+}

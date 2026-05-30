@@ -1,0 +1,137 @@
+{
+  "source_path": "C:\\Users\\zhuyw\\OneDrive - Carleton University\\RA_Topic\\pilot_911_dv\\Brainstorms\\20280528\\RA_2026 - Privacy-safe WebAI Review.pdf",
+  "generated_at_utc": "2026-05-28T16:49:25.180959+00:00",
+  "page_count": 10,
+  "pages_extracted": 10,
+  "is_encrypted": false,
+  "needs_pass": false,
+  "metadata": {
+    "format": "PDF 1.6",
+    "title": "RA_2026 - Privacy-safe WebAI Review",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "Adobe HTML2PDF creator 2.0.08162018",
+    "producer": "Adobe HTML2PDF creator 2.0.08162018",
+    "creationDate": "D:20260528162651Z",
+    "modDate": "D:20260528162652Z",
+    "trapped": "",
+    "encryption": null
+  },
+  "low_text_pages": [],
+  "visual_review_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "embedded_images_extracted": [],
+  "pages": [
+    {
+      "page": 1,
+      "text_length": 2125,
+      "image_count": 1,
+      "drawing_count": 31,
+      "block_count": 22,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 2,
+      "text_length": 2902,
+      "image_count": 0,
+      "drawing_count": 38,
+      "block_count": 38,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 3,
+      "text_length": 2424,
+      "image_count": 0,
+      "drawing_count": 78,
+      "block_count": 71,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 4,
+      "text_length": 3091,
+      "image_count": 0,
+      "drawing_count": 62,
+      "block_count": 69,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 5,
+      "text_length": 2957,
+      "image_count": 0,
+      "drawing_count": 40,
+      "block_count": 43,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 6,
+      "text_length": 3167,
+      "image_count": 0,
+      "drawing_count": 47,
+      "block_count": 48,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 7,
+      "text_length": 2577,
+      "image_count": 0,
+      "drawing_count": 51,
+      "block_count": 39,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 8,
+      "text_length": 2552,
+      "image_count": 0,
+      "drawing_count": 47,
+      "block_count": 43,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 9,
+      "text_length": 2448,
+      "image_count": 0,
+      "drawing_count": 33,
+      "block_count": 42,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    },
+    {
+      "page": 10,
+      "text_length": 937,
+      "image_count": 0,
+      "drawing_count": 27,
+      "block_count": 22,
+      "table_like_block_count": 0,
+      "low_text": false,
+      "needs_visual_review": true
+    }
+  ]
+}

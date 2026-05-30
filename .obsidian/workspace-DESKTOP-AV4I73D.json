@@ -1,0 +1,250 @@
+{
+  "main": {
+    "id": "353b77752d202d72",
+    "type": "split",
+    "children": [
+      {
+        "id": "945648ea5910da63",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6a36f7a9b90e329d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Gemini_Deep_Research_1.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Gemini_Deep_Research_1"
+            }
+          },
+          {
+            "id": "a44ab3c20f882962",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "pilot_911_dv/experiments/sf_historical_smoke_recurrence_2017_2024/report.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "report"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "8705cdad198bc9fe",
+    "type": "split",
+    "children": [
+      {
+        "id": "e9e996156645cefb",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "261be92e1b5379dc",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "91297bdb5829e3c7",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "c90b7249718b0926",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f64e256da4e06e89",
+    "type": "split",
+    "children": [
+      {
+        "id": "247f7ec5bae4f335",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e1392b3ab7208f5a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Gemini_Deep_Research_1.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Gemini_Deep_Research_1 的反向链接列表"
+            }
+          },
+          {
+            "id": "b41eb3b9da26a277",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Gemini_Deep_Research_1.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Gemini_Deep_Research_1 的出链列表"
+            }
+          },
+          {
+            "id": "3d0cca2f69508384",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "cbf0bcc497675419",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "4ce2845ef28213ce",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Gemini_Deep_Research_1.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Gemini_Deep_Research_1 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "a44ab3c20f882962",
+  "lastOpenFiles": [
+    "pilot_911_dv/experiments/sf_2020-09-10_2020-09-15_orange-sky-first-order-nlp-dataset/webai_uploads/2026-05-28_unclassifiable_analysis_pack/tables/unclassifiable_reason_proxy_by_window.csv",
+    "pilot_911_dv/experiments/sf_2020-09-10_2020-09-15_orange-sky-first-order-nlp-dataset/webai_uploads/2026-05-28_unclassifiable_analysis_pack/tables",
+    "pilot_911_dv/experiments/sf_2020-09-10_2020-09-15_orange-sky-first-order-nlp-dataset/webai_uploads/2026-05-28_unclassifiable_analysis_pack/context",
+    "pilot_911_dv/experiments/sf_2020-09-10_2020-09-15_orange-sky-first-order-nlp-dataset/webai_uploads/2026-05-28_unclassifiable_analysis_pack/summary",
+    "pilot_911_dv/experiments/sf_2020-09-10_2020-09-15_orange-sky-first-order-nlp-dataset/webai_uploads/2026-05-28_unclassifiable_analysis_pack",
+    "pilot_911_dv/experiments/sf_2020-09-10_2020-09-15_orange-sky-first-order-nlp-dataset/webai_uploads",
+    "pilot_911_dv/agent_runs/2026-05-28_051500_cline_sf_orange_sky_first_order_nlp_full/README.md",
+    "pilot_911_dv/agent_runs/2026-05-28_051500_cline_sf_orange_sky_first_order_nlp_full",
+    "pilot_911_dv/agent_runs/2026-05-28_005708_subagent_scaleup_monitoring/validation.md",
+    "pilot_911_dv/agent_runs/2026-05-28_005708_subagent_scaleup_monitoring/prompt.md",
+    "pilot_911_dv/agent_runs/2026-05-28_005708_subagent_scaleup_monitoring/README.md",
+    "pilot_911_dv/agent_runs/2026-05-28_005708_subagent_scaleup_monitoring/files_changed.md",
+    "pilot_911_dv/agent_runs/2026-05-28_005708_subagent_scaleup_monitoring/open_questions.md",
+    "pilot_911_dv/agent_runs/2026-05-28_005708_subagent_scaleup_monitoring/actions.md",
+    "pilot_911_dv/agent_runs/2026-05-28_005708_subagent_scaleup_monitoring",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/walkthrough.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/validation.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/task.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/README.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/prompt.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/quality_gate_checklist.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/implementation_plan.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/open_questions.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/files_changed.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/cline_task_prompt.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair/actions.md",
+    "pilot_911_dv/agent_runs/2026-05-27_212558_antigravity_orange_sky_first_order_nlp_authenticity_repair",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp/walkthrough.md",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp/validation.md",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp/task.md",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp/README.md",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp/quality_gate_checklist.md",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp/prompt.md",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp/open_questions.md",
+    "pilot_911_dv/agent_runs/2026-05-27_150545_antigravity_orange_sky_first_order_nlp",
+    "pilot_911_dv/agent_runs/2026-05-27_150133_codex_orange_sky_first_order_nlp_dataset_coordination",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0019.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0018.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0017.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0016.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0015.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0014.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0013.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0012.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0011.png",
+    "pilot_911_dv/memory/assets/beland_ppt_260521_rendered_pages/page_0010.png"
+  ]
+}

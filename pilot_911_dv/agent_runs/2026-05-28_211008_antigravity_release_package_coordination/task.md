@@ -1,0 +1,24 @@
+# Tasks: Visual Report Upgrade for sf_wildfire_smoke_public_safety_aqi
+
+- [x] Task 1: Figure Generator Creation
+  - [x] Implement `src/generate_visual_report_assets.py` inside the release package
+  - [x] Generate `plots/pipeline_diagram.png` or `.svg`
+  - [x] Generate `plots/panel_aqi_bin_distribution.png`
+  - [x] Generate `plots/event_aqi_timeline_heatmap.png`
+  - [x] Generate `plots/key_total_calls_coefficient.png`
+  - [x] Generate `plots/robustness_matrix_total_calls.png`
+  - [x] Generate `plots/dv_redaction_diagram.png`
+- [x] Task 2: Report Visual Integration
+  - [x] Insert figures into `report/index.md` with concise captions
+  - [x] Insert diagrams and matrices into `report/reproduction_methodology_guide.md`
+  - [x] Update HTML renderer `src/generate_report_html.py` to compile index.html with the embedded images
+  - [x] Update `notebooks/reproduce_smoke_aqi_panel.ipynb` to include diagnostic visual calls
+- [x] Task 3: Audit Hardening
+  - [x] Update verification script `src/check_release_outputs.py` to verify visual PNGs are present
+  - [x] Update `metadata/release_manifest.json` with hashes/sizes of the new files
+- [x] Task 4: Run Audits and Scans
+  - [x] Run generate_visual_report_assets.py
+  - [x] Run check_release_outputs.py
+  - [x] Run check_project_harness.py
+  - [x] Run pytest suite
+  - [x] Scan release package for credentials, file paths, and forbidden Obsidian math delimiters

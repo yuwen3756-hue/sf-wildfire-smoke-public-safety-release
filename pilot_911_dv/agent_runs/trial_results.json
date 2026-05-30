@@ -1,0 +1,38 @@
+{
+  "Phase 1 (Cold)": {
+    "prompt_tokens": 2382,
+    "completion_tokens": 150,
+    "total_tokens": 2532,
+    "cached_tokens": 2304,
+    "miss_tokens": 78,
+    "hit_rate": 96.72544080604534,
+    "duration_sec": 3.651286499996786,
+    "cost_usd": 4.6317600000000005e-05,
+    "baseline_cost_usd": 7.534800000000001e-05,
+    "savings_pct": 38.52842809364549
+  },
+  "Phase 2 (Warm)": {
+    "prompt_tokens": 2379,
+    "completion_tokens": 150,
+    "total_tokens": 2529,
+    "cached_tokens": 2304,
+    "miss_tokens": 75,
+    "hit_rate": 96.84741488020177,
+    "duration_sec": 3.5808853000053205,
+    "cost_usd": 4.62756e-05,
+    "baseline_cost_usd": 7.5306e-05,
+    "savings_pct": 38.54991634132738
+  },
+  "Phase 3 (Invalidated)": {
+    "prompt_tokens": 2382,
+    "completion_tokens": 150,
+    "total_tokens": 2532,
+    "cached_tokens": 0,
+    "miss_tokens": 2382,
+    "hit_rate": 0.0,
+    "duration_sec": 3.4254670000082115,
+    "cost_usd": 7.534800000000001e-05,
+    "baseline_cost_usd": 7.534800000000001e-05,
+    "savings_pct": 0.0
+  }
+}

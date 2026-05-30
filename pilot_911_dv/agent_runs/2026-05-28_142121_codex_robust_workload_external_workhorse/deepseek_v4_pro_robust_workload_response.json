@@ -1,0 +1,71 @@
+{
+  "created_at_utc": "2026-05-28T18:22:57.231862+00:00",
+  "model": "deepseek/deepseek-v4-pro",
+  "provider_routing": {
+    "sort": "price"
+  },
+  "usage": {
+    "prompt_tokens": 1442,
+    "completion_tokens": 2078,
+    "total_tokens": 3520,
+    "cost": 0.00243513,
+    "is_byok": false,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 0,
+      "audio_tokens": 0,
+      "video_tokens": 0
+    },
+    "cost_details": {
+      "upstream_inference_cost": 0.00243513,
+      "upstream_inference_prompt_cost": 0.00062727,
+      "upstream_inference_completions_cost": 0.00180786
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 927,
+      "image_tokens": 0,
+      "audio_tokens": 0
+    }
+  },
+  "result": {
+    "anchor_title": "Robustifying the operational workload proxy against spike-day bias",
+    "source_type": "robustness design prompt",
+    "central_frame": "The current daily mean operational workload proxy is vulnerable to high-leverage spike days, requiring alternative aggregation and diagnostics to produce credible professor-facing results.",
+    "key_claims": [
+      "A single extreme day (2020-09-15) disproportionately inflates the event-window workload index.",
+      "Simple mean daily composites are insufficient for robust inference.",
+      "Winsorized, trimmed, and median summaries can reduce spike influence.",
+      "Leave-one-event-day-out sensitivity analysis reveals index fragility.",
+      "If robust methods weaken the apparent event signal, that strengthens credibility by preventing overclaiming."
+    ],
+    "project_connections": [
+      "Directly addresses the measurement robustness of the workload proxy in pilot_911_dv.",
+      "Guides the transition from exploratory daily means to professor-facing robust reporting.",
+      "Connects to the appendix-only overlay of DV to avoid contamination of the workload index."
+    ],
+    "hypotheses": [
+      "The event-window elevation in the workload index is not robust to exclusion or down-weighting of the spike day.",
+      "A trimmed or median-based workload index will show a smaller event-post difference than the simple mean.",
+      "The timing subindex is the primary source of extreme values and drives spike-day influence."
+    ],
+    "measurement_implications": [
+      "Operational workload proxy should be reported with multiple robust aggregations (e.g., trimmed mean, median).",
+      "Spike diagnostics (identification of extreme component values) must accompany all window comparisons.",
+      "Sensitivity checks (leave-one-out, winsorization) are essential for professor-facing tables.",
+      "Choice of aggregation method can alter the visibility and interpretation of event-period workload."
+    ],
+    "caveats": [
+      "Robust methods may suppress valid extreme operational stress if spikes reflect real event-day surges.",
+      "Small event-window sample (6 days) limits the power of sensitivity analyses.",
+      "All workload subindices are derived from reported calls, not direct observations of operations.",
+      "Spike diagnostics cannot distinguish between measurement friction and genuine workload extremity."
+    ],
+    "next_experiment_suggestions": [
+      "Implement winsorized, trimmed, and median workload indices and compare with current daily means.",
+      "Generate professor-facing tables using the robust index; relegate raw daily means to an appendix.",
+      "Conduct leave-one-event-day-out sensitivity and report influential dates and their component contributions.",
+      "Produce spike diagnostics table: flag days where any subindex exceeds ±2 SD from the seasonal control."
+    ],
+    "memory_note_markdown": "# Robustifying the Operational Workload Proxy\n\n## Problem\nA single extreme day (`2020-09-15`, workload index = 1.380, timing subindex = 5.585) drives the event-window average, making the professor-facing mean daily composite unreliable and prone to spike bias.\n\n## Robust Redesign Elements\n- **Winsorized daily workload index**: Cap component subindices at the [5th, 95th] percentile of the seasonal non-event control distribution before averaging.\n- **Median component summary by window**: Use the median of daily component subindices within each window, then combine into the workload index.\n- **Trimmed mean component summary by window**: Apply a 20% trim (or trim the one most extreme day given small event window) before averaging.\n- **Leave-one-event-day-out sensitivity**: Recompute the event-window index excluding each day sequentially; report the range and which day removal causes the largest drop.\n- **Spike diagnostics table**: For each window, flag days where any subindex exceeds ±2 SD from the seasonal control, and show the count and magnitude.\n\n## Recommended Professor-Facing Output\n- **Chart**: Replace the daily mean line chart with a point-and-range plot showing the median workload index per window with 95% bootstrapped confidence intervals (based on trimmed data).\n- **Tables**: \n  - **Main table**: Robust workload index summary (median, trimmed mean) for event, pre, post, and seasonal control windows, with spike diagnostic counts.\n  - **Appendix**: Daily raw index values, leave-one-out sensitivity table, and spike-day details.\n\n## Interpretation Language\nIf the robust index weakens the event signal: *\"After correcting for the influence of a single high-leverage day, the event-window operational workload proxy is not substantially elevated relative to the post-event period. This does not rule out a true increase in operational stress but indicates that the effect is not consistent across all event days and cannot be reliably distinguished from random variation with this measure.\"*\n\n## Caveats\n- All values derive from reported calls, not direct operational observation.\n- Small event-window size (6 days) means robust methods may be underpowered to detect genuine but heterogeneous effects.\n- Extreme values could reflect real surges; if so, robust summaries would underestimate peak operational burden.\n\n## Next Steps\n1. Compute all robust indices and spike diagnostics using the existing v2 tables.\n2. Produce the recommended professor-facing chart and table.\n3. Conduct leave-one-out sensitivity and document the influence of 2020-09-15.\n4. Present the robust results alongside the raw mean for transparency, with the raw results in an appendix.\n"
+  }
+}

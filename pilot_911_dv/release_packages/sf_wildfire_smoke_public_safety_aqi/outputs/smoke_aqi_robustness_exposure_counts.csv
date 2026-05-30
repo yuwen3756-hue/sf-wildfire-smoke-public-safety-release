@@ -1,0 +1,7 @@
+event_label,n_dates,n_district_days,n_clean_or_moderate_district_days,n_usg_district_days,n_unhealthy_plus_district_days,n_extreme_district_days,n_missing_aqi_district_days,total_calls,mean_total_calls
+August-September 2021 Dixie/Caldor,87,957,627,0,0,0,330,137529,143.71
+November 2018 Camp Fire,75,825,539,0,132,22,154,154134,186.83
+October 2017 North Bay Fires,63,693,451,22,0,0,220,134119,193.53
+October 2020 Re-burn Smoke,62,682,528,22,55,11,77,101401,148.68
+September 2017 Local Fires,64,704,583,44,0,0,77,140846,200.07
+September 2020 Orange Sky,66,726,550,33,55,11,88,108484,149.43

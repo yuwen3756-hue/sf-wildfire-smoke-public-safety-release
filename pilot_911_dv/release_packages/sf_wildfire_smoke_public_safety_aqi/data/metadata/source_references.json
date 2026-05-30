@@ -1,0 +1,40 @@
+{
+  "package": "sf_wildfire_smoke_public_safety_aqi",
+  "description": "San Francisco wildfire-smoke AQI public-safety panel analysis release package",
+  "source_experiment": "sf_2017-01-01_2024-12-31_smoke-dv-validity-v2",
+  "processed_panel": {
+    "path": "data/processed/district_day_exposure_panel.csv",
+    "source": "pilot_911_dv/experiments/sf_2017-01-01_2024-12-31_smoke-dv-validity-v2/data/processed/district_day_exposure_panel.csv",
+    "rows": 4587,
+    "description": "Supervisor-district/day exposure-bin panel pooled across 6 historical wildfire-smoke events (2017-2021)"
+  },
+  "source_data_dependencies": {
+    "cad": {
+      "provider": "City of San Francisco Socrata Open Data",
+      "dataset": "sf_2zdj-bwza (Police Department Incident Reports: 2018 to Present)",
+      "cache_location": "pilot_911_dv/source_data/socrata/sf_2zdj-bwza/",
+      "years": [2017, 2018, 2019, 2020, 2021],
+      "description": "San Francisco CAD call-for-service records, public version with spatial redaction for sensitive calls"
+    },
+    "epa_aqi": {
+      "provider": "US EPA AirNow",
+      "dataset": "daily_aqi_by_county",
+      "cache_location": "pilot_911_dv/source_data/epa_aqi/daily_aqi_by_county/",
+      "years": [2017, 2018, 2019, 2020, 2021],
+      "county": "San Francisco (code 075)",
+      "description": "Daily county-level PM2.5 AQI measurements"
+    }
+  },
+  "privacy": {
+    "raw_notes_exported": false,
+    "sensitive_call_spatial_data_present": false,
+    "credentials_included": false,
+    "redaction_note": "Structured DV call counts are zero at the supervisor-district level because public Socrata CAD suppresses spatial identifiers for sensitive calls. DV analysis requires city-wide or unredacted administrative data."
+  },
+  "language_status": {
+    "causal_language_used": false,
+    "descriptive_language_only": true,
+    "approved_terms": ["reported calls", "observed counts", "consistent with", "not consistent with", "descriptive pattern", "event-window comparison"]
+  },
+  "created_at": "2026-05-28T21:30:00Z"
+}
