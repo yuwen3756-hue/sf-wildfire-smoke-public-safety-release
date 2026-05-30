@@ -1,0 +1,10 @@
+outcome,outcome_label,specification,variable,variable_label,coefficient,std_error,t_statistic,p_value,ci_95_lower,ci_95_upper,significant_05,significant_01,n_observations,r_squared_adj,n_clusters
+dv_structured_calls,Structured DV Calls (Appendix),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+dv_structured_calls,Structured DV Calls (Appendix),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+dv_structured_calls,Structured DV Calls (Appendix),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+dv_structured_share,Structured DV Call Share (Appendix),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+dv_structured_share,Structured DV Call Share (Appendix),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+dv_structured_share,Structured DV Call Share (Appendix),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+domestic_family_conflict,Domestic/Family Conflict Calls (Appendix),pooled_events_panel,is_moderate_smoke,Moderate Smoke (USG: 101-150 AQI),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+domestic_family_conflict,Domestic/Family Conflict Calls (Appendix),pooled_events_panel,is_severe_smoke,Severe Smoke (Unhealthy+: AQI >= 151),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347
+domestic_family_conflict,Domestic/Family Conflict Calls (Appendix),pooled_events_panel,is_extreme_smoke,Extreme Smoke (AQI > 200),0.0,0.0,0.0,,0.0,0.0,False,False,4587,,347

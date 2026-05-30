@@ -1,0 +1,83 @@
+dispatch_code,first_order_class
+5150,welfare_mental_health
+ADMIN,administrative
+ADMINISTRATIVE,administrative
+ALARM,alarm
+AMBULANCE,medical_ems
+ARMED ROBBERY,weapons_violence_public_safety
+ASSAULT,assault_threat_fight
+ASSAULT DV,assault_threat_fight
+ASSIST PUBLIC,welfare_mental_health
+BATTERY,assault_threat_fight
+BRANDISHING A WEAPON,assault_threat_fight
+BURGLAR ALARM,alarm
+BURGLARY,theft_property
+CARJACKING,weapons_violence_public_safety
+CHILD CUSTODY DISPUTE,domestic_family_conflict
+CITIZEN STANDBY,civil_standby
+CIVIL,civil_standby
+CIVIL DISPUTE,civil_standby
+CIVIL STANDBY,civil_standby
+DISTURBANCE,noise_nuisance
+DOMESTIC DIST VIOLENT,domestic_family_conflict
+DOMESTIC DISTURBANCE,domestic_family_conflict
+DOMESTIC DISTURBANCE DV,domestic_family_conflict
+DOMESTIC VIOLENCE DV,domestic_family_conflict
+FAMILY DISTURBANCE,domestic_family_conflict
+FIGHT NO WEAPON,assault_threat_fight
+FIGHT W/ WEAPON,assault_threat_fight
+FIRE,fire_smoke_hazard
+FIRE ALARM,alarm
+FOLLOW UP,administrative
+GAS LEAK,fire_smoke_hazard
+GRAFFITI,theft_property
+HAZARD,fire_smoke_hazard
+HAZMAT,fire_smoke_hazard
+HIT AND RUN,traffic_vehicle
+HOMICIDE,weapons_violence_public_safety
+INFORMATION,administrative
+INJURED PERSON,medical_ems
+LANDLORD TENANT,civil_standby
+LARCENY,theft_property
+LOUD,noise_nuisance
+MEDICAL,medical_ems
+MENTAL HEALTH,welfare_mental_health
+MESSAGE,administrative
+MISSING JUVENILE,missing_person_child_custody
+MISSING PERSON,missing_person_child_custody
+NOISE,noise_nuisance
+NOISE COMPLAINT,noise_nuisance
+PANIC ALARM,alarm
+PERSON WITH A GUN,weapons_violence_public_safety
+PSYCHIATRIC,welfare_mental_health
+PUBLIC ASSIST,welfare_mental_health
+RECOVERED VEHICLE,traffic_vehicle
+REPORT,administrative
+RESTRAINING ORDER VIOL,domestic_family_conflict
+RO VIOLATION,domestic_family_conflict
+ROBBERY,weapons_violence_public_safety
+RUNAWAY,missing_person_child_custody
+SHOOTING,weapons_violence_public_safety
+SHOTS FIRED,weapons_violence_public_safety
+SMOKE,fire_smoke_hazard
+STOLEN PROPERTY,theft_property
+STOLEN VEHICLE,traffic_vehicle
+SUICIDAL,welfare_mental_health
+SUICIDE,welfare_mental_health
+SUSPICIOUS,suspicious
+SUSPICIOUS OCCURRENCE,suspicious
+SUSPICIOUS PERSON,suspicious
+SUSPICIOUS VEHICLE,suspicious
+TERRORIST THREATS,assault_threat_fight
+THEFT,theft_property
+THREATS,assault_threat_fight
+TRAFFIC ACCIDENT,traffic_vehicle
+TRAFFIC COLLISION,traffic_vehicle
+TRAFFIC STOP,traffic_vehicle
+TRAFFIC VIOLATION,traffic_vehicle
+TRESPASSER,theft_property
+VANDALISM,theft_property
+VEHICLE,traffic_vehicle
+WEAPON,weapons_violence_public_safety
+WEAPONS OFFENSE,weapons_violence_public_safety
+WELFARE CHECK,welfare_mental_health

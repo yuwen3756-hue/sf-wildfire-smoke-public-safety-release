@@ -1,0 +1,39 @@
+{
+  "run_timestamp_utc": "2026-05-29T04:56:34.412675+00:00",
+  "specification": "pooled_events_panel_event_supervisor_district_fe_dow_my_fe_date_clustered_se",
+  "panel_source": "data/processed/district_day_exposure_panel.csv",
+  "panel_sha256": "0862ef8b56dd81a1b2b3f8e290c15d547b932b9e9cc1878e0890ace5118291ad",
+  "n_obs_panel": 4587,
+  "n_events": 6,
+  "n_districts": 11,
+  "exposure_vars": [
+    "is_moderate_smoke",
+    "is_severe_smoke",
+    "is_extreme_smoke"
+  ],
+  "reference": "Clean/Moderate (AQI <= 100)",
+  "standard_errors": "date_clustered",
+  "fixed_effects": [
+    "event_by_supervisor_district",
+    "day_of_week",
+    "month_year"
+  ],
+  "weather_controls": null,
+  "weather_note": "Primary model omits weather controls by design; Model C adds SFO weather controls as a robustness check.",
+  "n_outcomes": 28,
+  "aqi_note": "County-level AQI data is coarse. Supervisor district-level exposure assumes uniform county-wide AQI.",
+  "privacy_note": "No raw CAD notes in panel or outputs.",
+  "language_note": "All outcomes are reported calls. Coefficients describe descriptive associations, not causal claims.",
+  "collinear_dropped_columns": [
+    "my_2018-12",
+    "my_2020-11",
+    "my_2021-10"
+  ],
+  "collinear_explanation": "Wildfire events are short and time-localized, so some month-year dummies are perfectly collinear with event-by-supervisor-district fixed effects and are mathematically dropped by OLS.",
+  "caveats": [
+    "COVID-era confounders affect 2020-2021 events",
+    "Reporting behavior and help-seeking thresholds may vary with smoke",
+    "County-level AQI coarseness limits supervisor-district exposure inference",
+    "Redaction suppresses some sensitive calls"
+  ]
+}

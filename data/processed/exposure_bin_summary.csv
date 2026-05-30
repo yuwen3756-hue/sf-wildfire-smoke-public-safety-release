@@ -1,0 +1,6 @@
+aqi_bin,n_days,mean_aqi
+aqi_missing,1093,
+clean_moderate,1799,46.97943301834352
+extreme_smoke,3,232.0
+moderate_smoke_usg,13,122.38461538461539
+severe_smoke_unhealthy,14,174.28571428571428

@@ -1,0 +1,47 @@
+{
+  "package": "sf_wildfire_smoke_public_safety_aqi",
+  "version": "1.4.0",
+  "event_window": "September 2020 Orange Sky (2020-08-11 to 2020-10-15)",
+  "event_core_dates": "2020-09-10 to 2020-09-15",
+  "pre_buffer_days": 30,
+  "post_buffer_days": 30,
+  "note": "The Socrata Open Data API (SoDA) uses custom '$where' clauses with Socrata Query Language (SoQL). Queries are limited to 50,000 rows per request; for datasets exceeding 50,000 rows (e.g., CAD), multiple paginated requests or date-range splits are used. Cached extracts were obtained prior to the 2026 analysis.",
+  "queries": {
+    "cad_2zdj-bwza": {
+      "socrata_id": "2zdj-bwza",
+      "date_column": "received_datetime",
+      "soql_filter": "received_datetime between '2020-08-11T00:00:00' and '2020-10-16T00:00:00'",
+      "cache_file": "pilot_911_dv/source_data/socrata/sf_2zdj-bwza/2020/calls_2020-08-01_2020-10-15.json",
+      "estimated_rows": 128437,
+      "note": "This cache covers 2020-08-01 to 2020-10-15, which includes the full event window plus a small pre-cache margin. The extraction script filters to 2020-08-11 through 2020-10-15."
+    },
+    "incidents_wg3w-h783": {
+      "socrata_id": "wg3w-h783",
+      "date_column": "incident_datetime",
+      "soql_filter": "incident_datetime between '2020-08-11T00:00:00' and '2020-10-16T00:00:00'",
+      "cache_file": "pilot_911_dv/source_data/socrata/sf_wg3w-h783/raw_window_september_2020_orange_sky.json",
+      "estimated_rows": 19606,
+      "note": "This cache was pre-filtered to the Orange Sky event window."
+    },
+    "ripa_ubqf-aqzw": {
+      "socrata_id": "ubqf-aqzw",
+      "date_column": "stop_datetime",
+      "soql_filter": "stop_datetime between '2020-08-11T00:00:00' and '2020-10-16T00:00:00'",
+      "cache_file": "pilot_911_dv/source_data/socrata/sf_ubqf-aqzw/raw_window_september_2020_orange_sky.json",
+      "estimated_rows": 5111,
+      "note": "This cache was pre-filtered to the Orange Sky event window."
+    },
+    "uof_hrt5-562g": {
+      "socrata_id": "hrt5-562g",
+      "date_column": "incident_date",
+      "soql_filter": "incident_date between '2020-08-11' and '2020-10-15'",
+      "cache_file": "pilot_911_dv/source_data/socrata/sf_hrt5-562g/raw_window_september_2020_orange_sky.json",
+      "estimated_rows": 163,
+      "note": "This cache was pre-filtered to the Orange Sky event window. Use-of-force records are sparse."
+    }
+  },
+  "pagination_notes": {
+    "cad_dataset_size": "The full CAD dataset for 2020 contains over 500,000 records. For the event window, a single filtered extract was sufficient.",
+    "socrata_limit": "The Socrata API imposes a 50,000-row default limit per request. The '$limit' parameter or date-range splitting can be used for larger extracts."
+  }
+}

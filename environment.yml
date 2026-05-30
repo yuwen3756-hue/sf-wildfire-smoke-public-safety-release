@@ -1,0 +1,16 @@
+name: sf_smoke_aqi_public_safety
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pandas>=2.0.0
+  - numpy>=1.20.0
+  - statsmodels>=0.14.0
+  - matplotlib>=3.5.0
+  - jupyter>=1.0.0
+  - ipykernel>=6.0.0
+  - pytest>=7.0.0
+  - pip
+  - pip:
+    - -r requirements.txt

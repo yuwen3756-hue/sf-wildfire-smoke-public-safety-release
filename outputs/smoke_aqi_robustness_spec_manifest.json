@@ -1,0 +1,189 @@
+{
+  "purpose": "AQI threshold-bin robustness specifications for SF wildfire-smoke CAD analysis",
+  "source_panel": "data/processed/district_day_exposure_panel.csv",
+  "created_at": "2026-05-29T04:56:47.105937+00:00",
+  "models": [
+    {
+      "model_id": "model_a_date",
+      "model_family": "Model A - Three-Bin Original",
+      "exposure_vars": [
+        "is_moderate_smoke",
+        "is_severe_smoke",
+        "is_extreme_smoke"
+      ],
+      "exposure_labels": {
+        "is_moderate_smoke": "Moderate Smoke (USG: 101-150 AQI)",
+        "is_severe_smoke": "Severe Smoke (Unhealthy+: AQI >= 151)",
+        "is_extreme_smoke": "Extreme Smoke (AQI > 200)"
+      },
+      "cluster_level": "date",
+      "weather_vars": null,
+      "exclude_missing_aqi": false,
+      "pollution_bins": "three_bin",
+      "aqi_missing_handling": "treated_as_clean_via_zero_fill"
+    },
+    {
+      "model_id": "model_a_area",
+      "model_family": "Model A - Three-Bin Original",
+      "exposure_vars": [
+        "is_moderate_smoke",
+        "is_severe_smoke",
+        "is_extreme_smoke"
+      ],
+      "exposure_labels": {
+        "is_moderate_smoke": "Moderate Smoke (USG: 101-150 AQI)",
+        "is_severe_smoke": "Severe Smoke (Unhealthy+: AQI >= 151)",
+        "is_extreme_smoke": "Extreme Smoke (AQI > 200)"
+      },
+      "cluster_level": "supervisor_district",
+      "weather_vars": null,
+      "exclude_missing_aqi": false,
+      "pollution_bins": "three_bin",
+      "aqi_missing_handling": "treated_as_clean_via_zero_fill"
+    },
+    {
+      "model_id": "model_b_date",
+      "model_family": "Model B - Two-Bin AQI Threshold (Strict Exclusion)",
+      "exposure_vars": [
+        "smoke_aqi_usg",
+        "smoke_aqi_unhealthy_plus"
+      ],
+      "exposure_labels": {
+        "smoke_aqi_usg": "USG (101-150 AQI)",
+        "smoke_aqi_unhealthy_plus": "Unhealthy or Higher (AQI >= 151)"
+      },
+      "cluster_level": "date",
+      "weather_vars": null,
+      "exclude_missing_aqi": true,
+      "pollution_bins": "two_bin_smoke_aqi",
+      "aqi_missing_handling": "excluded"
+    },
+    {
+      "model_id": "model_b_area",
+      "model_family": "Model B - Two-Bin AQI Threshold (Strict Exclusion)",
+      "exposure_vars": [
+        "smoke_aqi_usg",
+        "smoke_aqi_unhealthy_plus"
+      ],
+      "exposure_labels": {
+        "smoke_aqi_usg": "USG (101-150 AQI)",
+        "smoke_aqi_unhealthy_plus": "Unhealthy or Higher (AQI >= 151)"
+      },
+      "cluster_level": "supervisor_district",
+      "weather_vars": null,
+      "exclude_missing_aqi": true,
+      "pollution_bins": "two_bin_smoke_aqi",
+      "aqi_missing_handling": "excluded"
+    },
+    {
+      "model_id": "model_b2_date",
+      "model_family": "Model B2 - Two-Bin AQI Threshold (Full Sample)",
+      "exposure_vars": [
+        "smoke_aqi_usg",
+        "smoke_aqi_unhealthy_plus"
+      ],
+      "exposure_labels": {
+        "smoke_aqi_usg": "USG (101-150 AQI)",
+        "smoke_aqi_unhealthy_plus": "Unhealthy or Higher (AQI >= 151)"
+      },
+      "cluster_level": "date",
+      "weather_vars": null,
+      "exclude_missing_aqi": false,
+      "pollution_bins": "two_bin_smoke_aqi",
+      "aqi_missing_handling": "treated_as_clean_via_zero_fill"
+    },
+    {
+      "model_id": "model_b2_area",
+      "model_family": "Model B2 - Two-Bin AQI Threshold (Full Sample)",
+      "exposure_vars": [
+        "smoke_aqi_usg",
+        "smoke_aqi_unhealthy_plus"
+      ],
+      "exposure_labels": {
+        "smoke_aqi_usg": "USG (101-150 AQI)",
+        "smoke_aqi_unhealthy_plus": "Unhealthy or Higher (AQI >= 151)"
+      },
+      "cluster_level": "supervisor_district",
+      "weather_vars": null,
+      "exclude_missing_aqi": false,
+      "pollution_bins": "two_bin_smoke_aqi",
+      "aqi_missing_handling": "treated_as_clean_via_zero_fill"
+    },
+    {
+      "model_id": "model_c_date",
+      "model_family": "Model C - Two-Bin AQI Threshold + Weather",
+      "exposure_vars": [
+        "smoke_aqi_usg",
+        "smoke_aqi_unhealthy_plus"
+      ],
+      "exposure_labels": {
+        "smoke_aqi_usg": "USG (101-150 AQI)",
+        "smoke_aqi_unhealthy_plus": "Unhealthy or Higher (AQI >= 151)"
+      },
+      "cluster_level": "date",
+      "weather_vars": [
+        "temperature",
+        "precipitation",
+        "wind_speed"
+      ],
+      "exclude_missing_aqi": true,
+      "pollution_bins": "two_bin_smoke_aqi",
+      "aqi_missing_handling": "excluded"
+    },
+    {
+      "model_id": "model_c_area",
+      "model_family": "Model C - Two-Bin AQI Threshold + Weather",
+      "exposure_vars": [
+        "smoke_aqi_usg",
+        "smoke_aqi_unhealthy_plus"
+      ],
+      "exposure_labels": {
+        "smoke_aqi_usg": "USG (101-150 AQI)",
+        "smoke_aqi_unhealthy_plus": "Unhealthy or Higher (AQI >= 151)"
+      },
+      "cluster_level": "supervisor_district",
+      "weather_vars": [
+        "temperature",
+        "precipitation",
+        "wind_speed"
+      ],
+      "exclude_missing_aqi": true,
+      "pollution_bins": "two_bin_smoke_aqi",
+      "aqi_missing_handling": "excluded"
+    }
+  ],
+  "privacy_status": "no raw CAD notes exported",
+  "language_status": "descriptive non-causal wording",
+  "aqi_bins": {
+    "reference": "AQI <= 100",
+    "usg": "101 <= AQI <= 150",
+    "unhealthy_plus": "AQI >= 151",
+    "extreme_diagnostic": "AQI > 200"
+  },
+  "weather_status": {
+    "attempted": true,
+    "available": true,
+    "coverage": {
+      "panel_n_dates": 347,
+      "weather_n_dates": 1826,
+      "covered_dates": 347,
+      "missing_dates": 0,
+      "coverage_pct": 100.0,
+      "sufficient": true
+    },
+    "controls_used": [
+      "temperature",
+      "precipitation",
+      "wind_speed"
+    ],
+    "skip_reason": null
+  },
+  "limitations": [
+    "NOAA SFO station weather controls are included in Model C when the full event-date cache is available.",
+    "County-level AQI coarseness limits supervisor-district exposure inference.",
+    "DV outcomes suppressed due to spatial redaction in public Socrata CAD.",
+    "Strict-exclusion Model B excludes missing-AQI rows (946 rows dropped).",
+    "COVID-era confounders affect 2020-2021 events."
+  ],
+  "panel_hash": "0862ef8b56dd81a1b2b3f8e290c15d547b932b9e9cc1878e0890ace5118291ad"
+}
