@@ -36,3 +36,4 @@ Current milestones:
 - [[2026-05-30_sffd_ems_diagnostics_extension_milestone|2026-05-30 SFFD/EMS Diagnostics Extension Milestone]]
 - [[2026-05-30_weather_context_appendix_integration_milestone|2026-05-30 Weather-Context Appendix Integration Milestone]]
 - [[2026-05-30_webai_current_status_compact_pack_milestone|2026-05-30 WebAI Current-Status Compact Pack Milestone]]
+- [[2026-05-31_cline_release_reproduction_trial_prompt_milestone|2026-05-31 Cline Release Reproduction Trial Prompt Milestone]]

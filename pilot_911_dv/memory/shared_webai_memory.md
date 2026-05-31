@@ -189,6 +189,18 @@ Use this pack when WebAI needs the current full-picture status rather than a nar
 
 The pack asks WebAI to critique whether the current appendix framing is defensible, identify wording that should be softened, prioritize the next empirical trials, and propose paste-ready report language if needed.
 
+## Current External Cline Reproduction Trial
+
+The latest external workhorse prompt for release-package reproduction is:
+
+`pilot_911_dv/agent_runs/2026-05-31_055244_codex_cline_release_reproduction_trial_prompt/cline_prompt_release_reproduction_trial_20260531-055244.md`
+
+Purpose:
+Ask Cline to behave like a first-time external reviewer and test whether the release package can reproduce or verify the main non-NLP results from the documented entry points, validation scripts, notebook, reports, and included CSV outputs.
+
+Important guardrail:
+This trial must not rerun NLP classification or call external LLM APIs. It should not request API keys, regenerate first-order labels, regenerate DV labels, or rebuild LLM caches. It should verify non-NLP outputs only and report reviewer friction without repairing the package.
+
 ## Memory Hook
 
 For local agents, WebAI package builders, and external-review preparation, this

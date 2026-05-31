@@ -33,6 +33,7 @@ The key takeaway is that pollution can be studied through police activity, deplo
 ## Current Milestone
 
 - [2026-05-30 WebAI Current-Status Compact Pack Milestone](memory/milestones/2026-05-30_webai_current_status_compact_pack_milestone.md)
+- [2026-05-31 Cline Release Reproduction Trial Prompt Milestone](memory/milestones/2026-05-31_cline_release_reproduction_trial_prompt_milestone.md)
 - [2026-05-30 Weather-Context Appendix Integration Milestone](memory/milestones/2026-05-30_weather_context_appendix_integration_milestone.md)
 - [2026-05-30 SFFD/EMS Diagnostics Extension Milestone](memory/milestones/2026-05-30_sffd_ems_diagnostics_extension_milestone.md)
 - [2026-05-29 v0.3 Full CAD Scale-Up Milestone](memory/milestones/2026-05-29_v03_fullcad_scaleup_milestone.md)
@@ -40,6 +41,7 @@ The key takeaway is that pollution can be studied through police activity, deplo
 Summary:
 
 - Created a compact, privacy-safe WebAI context pack at `pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/`.
+- Created an external Cline reproduction-trial prompt that asks a workhorse agent to behave like a first-time reviewer, verify non-NLP release results, and avoid all NLP/API classification reruns.
 - Integrated the SFFD/EMS reconciliation and weather-context appendix into the current professor-facing interpretation.
 - Current SFFD/EMS evidence supports cross-stream reported-call contraction and ground-cooling context, not a proven EMS surge, proven switchboard saturation, or proven solar-shield mechanism.
 - Scaled up the Orange Sky micro-dynamics panel and Workload Index v3 to utilize the full v0.3 hybrid classification dataset ($N = 155,341$).
