@@ -315,13 +315,13 @@
 <tr>
 <td>1</td>
 <td><strong><a href="01_full_cad_classification_and_workload_report.md">Full CAD Classification and Workload Report</a></strong></td>
-<td>Orange Sky micro-dynamics, v0.2-to-v0.3 text-availability correction, hybrid NLP/CAD classification scale-up, composite workload index, and PASSING CALL/administrative sensitivity analysis.</td>
+<td>Orange Sky micro-dynamics, v0.2-to-v0.3 text-availability correction, hybrid NLP/CAD classification scale-up, composite workload index, and PASSING CALL/administrative sensitivity analysis. Integrates four public-safety datasets (CAD, PD Incidents, RIPA Stops, Use of Force) as <strong>parallel supervisor-district/day panels</strong> to avoid spatial redaction and sample mismatch distortions.</td>
 <td>Professor / senior reviewer</td>
 </tr>
 <tr>
 <td>2</td>
 <td><strong><a href="02_methods_and_reproduction_guide.md">Methods and Reproduction Guide</a></strong></td>
-<td>Econometric design, panel structure, fixed-effects specification, rank deficiency, standard-error clustering, robustness-test architecture, and reproducibility pathways.</td>
+<td>Econometric design, panel structure, fixed-effects specification, rank deficiency, standard-error clustering, robustness-test architecture, and reproducibility pathways. Each dataset stream is estimated as an independent panel regression; streams serve as mutual robustness checks.</td>
 <td>Methods reviewer / replicator</td>
 </tr>
 <tr>
@@ -335,7 +335,7 @@
 <h2 id="reproduction-notebook">Reproduction Notebook</h2>
 <p>The guided replication and visual EDA dashboard is located at:</p>
 <ul>
-<li><strong><a href="../notebooks/reviewer_reproduce_and_explore.ipynb"><code>notebooks/reviewer_reproduce_and_explore.ipynb</code></a></strong> — The new consolidated replication and exploration notebook. Replaces the legacy <code>reproduce_smoke_aqi_panel.ipynb</code> (which remains as a backward-compatibility redirect stub). It reproduces all primary, alternative, and robustness models, contains a full reconstructed Workload Index v3 derivation, and includes an interactive sensitivity analysis appendix.</li>
+<li><strong><a href="../notebooks/reviewer_reproduce_and_explore.ipynb"><code>notebooks/reviewer_reproduce_and_explore.ipynb</code></a></strong> — The consolidated replication and exploration notebook. It reproduces all primary, alternative, and robustness models, contains a full reconstructed Workload Index v3 derivation, and includes an interactive sensitivity analysis appendix.</li>
 </ul>
 <h2 id="key-output-files">Key Output Files</h2>
 <table>
@@ -398,6 +398,24 @@
 <td><code>outputs/regression_coefficients_primary.csv</code></td>
 </tr>
 <tr>
+<td>Why are the four public-safety datasets not merged?</td>
+<td>Full CAD Report Section 2.5</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 5: Aggregation and Denominator Tiers</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>How does the hybrid NLP/dictionary pipeline work?</td>
+<td>Full CAD Report Section 4.1</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 6: Classification Taxonomy</a></td>
+<td>—</td>
+</tr>
+<tr>
+<td>How is the Workload Index v3 derived?</td>
+<td>Full CAD Report Section 6.1</td>
+<td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 7: Workload Index Reconstruction</a></td>
+<td><code>outputs/workload_v3_fullcad_v03_by_window.csv</code></td>
+</tr>
+<tr>
 <td>Are results robust to weather?</td>
 <td>Methods Section 5</td>
 <td><a href="../notebooks/reviewer_reproduce_and_explore.ipynb">Notebook Section 9: Robustness Checks</a></td>
@@ -449,12 +467,15 @@
 </table>
 <h2 id="verification">Verification</h2>
 <p>To verify the release package integrity, run:</p>
-<pre><code class="language-powershell">C:\Users\zhuyw\anaconda3\python.exe pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/src/check_release_outputs.py
+<p>From the <strong>release package root directory</strong> (<code>sf_wildfire_smoke_public_safety_aqi/</code>), run:</p>
+<pre><code class="language-bash">python src/check_release_outputs.py
 </code></pre>
+<blockquote>
+<p>Replace <code>python</code> with your local Python executable if needed (for example, <code>&lt;path-to-python&gt;</code>).</p>
+</blockquote>
 <p>Full project-level validation (harness, tests, and release outputs) is described in the package <code>README.md</code>.</p>
 <hr />
-<p><em>This landing page and all linked reports use public, redacted/suppressed 911/CAD call data. All language is descriptive and non-causal. No raw CAD notes, API keys, or spatial identifiers for sensitive calls are exposed.</em>
-</write_to_file></p>
+<p><em>This landing page and all linked reports use public, redacted/suppressed 911/CAD call data. All language is descriptive and non-causal. No raw CAD notes, API keys, or spatial identifiers for sensitive calls are exposed.</em></p>
   </div>
 
   <script>

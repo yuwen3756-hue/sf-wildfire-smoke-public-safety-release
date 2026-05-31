@@ -1,0 +1,29 @@
+# Actions
+
+- Run: `2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule`
+- Read project memory entry point, knowledge graph, shared WebAI memory, latest milestone listing, and user brainstorm `pilot_911_dv/Brainstorms/20260531/0531Some_Improvements.md`.
+- Inspected the current main release report and searched for relevant v0.2/v0.3, DeepSeek, Workload Index, denominator, source catalog, and reviewer-checklist references.
+- Created an Antigravity-facing coordinator schedule in `prompt.md`.
+- Added unique prompt ID `codex-antigravity-release-doc-improvement-schedule-20260531-015250` and created a same-content uniquely named prompt copy for safer external handoff.
+- Created `implementation_plan.md` in the agent run folder, and incorporated coordinator corrections.
+- Corrected relative file paths for `nlp_cache.py` and `cad_dictionary.py` in the Full CAD Report classification section.
+- Added official DataSF web link for the raw Police Call Types dataset (`nuek-vuh3`/`92ue-2pfu`) to the report and notebook taxonomy sections.
+- Created `src/download_raw_data.py` raw data downloader script in the release package to automate pulling raw CAD JSON and EPA AQI Daily ZIPs for Mode B panel rebuilding.
+- Registered `src/download_raw_data.py` in `src/check_release_outputs.py`.
+- Updated `data/README.md`, `report/02_methods_and_reproduction_guide.md`, and `notebooks/reviewer_reproduce_and_explore.ipynb` to integrate download instructions and include download steps in the "Before Running" checklist.
+- Fixed a LaTeX parse error (unexpected ASCII bell character `\x07`) in Cell 18 of the reviewer notebook `reviewer_reproduce_and_explore.ipynb`, replacing it with `\alpha`.
+- Memory update not triggered: this run performs documentation updates, helper scripts, and formatting adjustments only, and does not alter empirical outcomes, research direction, or data schemas.
+- Copied `orange_sky_first_order_labels_hashed_no_text.csv` and `orange_sky_first_order_labels_v0_3.csv` from `pilot_911_dv/experiments/sf_2020-09-10_2020-09-15_orange-sky-first-order-nlp-dataset/data/processed/` to the release package `data/processed/` folder.
+- Registered both files as `REQUIRED_FILES` in the release validation script `check_release_outputs.py`.
+- Updated `data/README.md` and `README.md` of the release package to document the inclusion and layout of these row-level datasets.
+- Ran project harness check and release validation checks to ensure verification still succeeds.
+- Copied the built row-level label datasets (`orange_sky_first_order_labels_hashed_no_text.csv` and `orange_sky_first_order_labels_v0_3.csv`) and micro panels (`micro_record_panel_hashed_no_text.csv` and `micro_record_panel_hashed_no_text_v03_fullcad.csv`) to the dedicated project-wide directory `pilot_911_dv/data/processed/` for centralized storage of all built datasets.
+- Codex final audit reviewed Antigravity's handoff prompt and release package changes.
+- Removed release-package Python bytecode/cache folders from `src/`, `src/classification/`, and `src/smoke_aqi/`.
+- Replaced the remaining maintainer-specific Python path in `src/build_reviewer_sample_data.py`.
+- Removed a stray `</write_to_file>` marker from `report/index.md`.
+- Replaced the remaining example Python path in `report/index.md` with a neutral `<path-to-python>` placeholder and regenerated `report/index.html`.
+- Split a long sensitive-trigger summary line in `handoff_prompt.md` so the project privacy-output test passes.
+- Removed obsolete release compatibility files: `notebooks/reproduce_smoke_aqi_panel.ipynb`, `report/professor_synthesis_report.md`, and `report/reproduction_methodology_guide.md`.
+- Updated `check_release_outputs.py`, `report/index.md`, `report/01_full_cad_classification_and_workload_report.md`, `report/03_historical_aqi_panel_and_robustness.md`, `metadata/report_inventory.json`, and `metadata/release_manifest.json` so the release package no longer points to deleted legacy stubs.
+- Regenerated `report/index.html` after removing the legacy notebook reference from the Markdown landing page.

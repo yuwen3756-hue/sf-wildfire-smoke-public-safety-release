@@ -3,7 +3,7 @@
 This repository is a self-contained research release package containing the processed panel data, regression code, documentation, and reports to reproduce the analysis of how wildfire smoke events (and the associated Air Quality Index / AQI) relate to public safety outcomes and call-taker production dynamics in San Francisco.
 
 ## Package Structure
-- `data/processed/`: Primary supervisor district-day aggregate panel data.
+- `data/processed/`: Primary supervisor district-day aggregate panel data, and row-level classification labels (hashed, no raw text).
 - `data/metadata/`: Source catalog and query records (DataSF Socrata IDs, landing URLs, SoQL queries, privacy rules).
 - `data/official_samples/`: Privacy-safe 100-row CSV previews for CAD, incidents, RIPA stops, and use-of-force datasets.
 - `data/event_window_extracts/`: Complete September 2020 Orange Sky event-window CSVs (2020-08-11 to 2020-10-15) for all four public-safety data layers, with column-level redactions applied. The CAD extract (112,845 rows, ~45 MB) is optional due to its size.

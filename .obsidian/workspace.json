@@ -27,12 +27,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "pilot_911_dv/Brainstorms/20260530/SFFD_EMS_Empirical_Reconciliation_Framework.md",
+                "file": "pilot_911_dv/Brainstorms/20260531/0531Some_Improvements.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "SFFD_EMS_Empirical_Reconciliation_Framework"
+              "title": "0531Some_Improvements"
             }
           },
           {
@@ -64,7 +64,7 @@
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -226,10 +226,36 @@
       "bases:新建数据库": false
     }
   },
-  "active": "7dee8781d542d649",
+  "active": "5f9fd47f340208f5",
   "lastOpenFiles": [
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/handoff_prompt.md",
+    "pilot_911_dv/data/processed/micro_record_panel_hashed_no_text_v03_fullcad.csv",
+    "pilot_911_dv/data/processed/micro_record_panel_hashed_no_text.csv",
+    "pilot_911_dv/data/processed/orange_sky_first_order_labels_v0_3.csv",
+    "pilot_911_dv/data/processed/orange_sky_first_order_labels_hashed_no_text.csv",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/data/processed/orange_sky_first_order_labels_v0_3.csv",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/data/processed/orange_sky_first_order_labels_hashed_no_text.csv",
+    "pilot_911_dv/scratch/refine_notebook.py",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/src/__pycache__/download_raw_data.cpython-312.pyc",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/src/__pycache__",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/src/download_raw_data.py",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/walkthrough.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/task.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/implementation_plan.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/prompt_codex-antigravity-release-doc-improvement-schedule-20260531-015250.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/validation.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/README.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/prompt.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/open_questions.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/files_changed.md",
+    "pilot_911_dv/agent_runs/2026-05-31_015250_codex_antigravity_release_doc_improvement_schedule/actions.md",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/index.md",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/01_full_cad_classification_and_workload_report.md",
+    "pilot_911_dv/Brainstorms/20260531/0531Some_Improvements.md",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/03_historical_aqi_panel_and_robustness.md",
+    "pilot_911_dv/Brainstorms/20260530/SFFD_EMS_Empirical_Reconciliation_Framework.md",
+    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/02_methods_and_reproduction_guide.md",
     "pilot_911_dv/memory/milestones/2026-05-30_webai_current_status_compact_pack_milestone.md",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/FILE_MANIFEST.json",
     "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/EVIDENCE_MANIFEST.md",
     "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/METHOD_AND_LANGUAGE_GUARDRAILS.md",
     "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/CURRENT_STATUS_BRIEF.md",
@@ -237,33 +263,7 @@
     "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/README.md",
     "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/key_reports/01_full_cad_classification_and_workload_report.md",
     "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/key_reports/sffd_ems_diagnostics_report.md",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/weather_context_summary.csv",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/hourly_saturation_summary.csv",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/ems_bundling_window_summary.csv",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables/ems_reconciliation_window_summary.csv",
     "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/context/knowledge_graph_snapshot.md",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/context/shared_webai_memory_snapshot.md",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/tables",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/key_reports",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact/context",
-    "pilot_911_dv/briefings/webai_context_packs/2026-05-30_current_status_compact",
-    "pilot_911_dv/briefings/webai_context_packs",
-    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/validation.md",
-    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/README.md",
-    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/prompt.md",
-    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/open_questions.md",
-    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/files_changed.md",
-    "pilot_911_dv/agent_runs/2026-05-30_073309_codex_webai_compact_status_pack/actions.md",
-    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/02_methods_and_reproduction_guide.md",
-    "pilot_911_dv/release_packages/sf_wildfire_smoke_public_safety_aqi/report/01_full_cad_classification_and_workload_report.md",
-    "pilot_911_dv/memory/milestones/2026-05-30_weather_context_appendix_integration_milestone.md",
-    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/validation.md",
-    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/README.md",
-    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/prompt.md",
-    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/open_questions.md",
-    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/files_changed.md",
-    "pilot_911_dv/agent_runs/2026-05-30_072725_codex_review_weather_context_appendix/actions.md",
-    "pilot_911_dv/Brainstorms/20260530/SFFD_EMS_Empirical_Reconciliation_Framework.md",
     "pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_sffd-ems-reconciliation/plots/hourly_combined_saturation_diagnostic.png",
     "pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_sffd-ems-reconciliation/outputs/plots/hourly_combined_saturation_diagnostic.png",
     "pilot_911_dv/experiments/sf_2020-08-01_2020-10-15_sffd-ems-reconciliation/plots/scissors_infrastructure_control.png",

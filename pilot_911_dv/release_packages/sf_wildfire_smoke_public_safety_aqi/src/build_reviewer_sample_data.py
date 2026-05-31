@@ -8,7 +8,7 @@ applies column-level redactions, and writes:
   - Privacy audit report at metadata/safe_sample_privacy_audit.json
 
 Usage:
-  C:\\Users\\zhuyw\\anaconda3\\python.exe src/build_reviewer_sample_data.py
+  python src/build_reviewer_sample_data.py
 """
 
 import hashlib

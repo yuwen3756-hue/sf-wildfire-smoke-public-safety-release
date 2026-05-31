@@ -25,6 +25,10 @@
    - Inspected Section 6, Section 9 (Key Limitations), and the new Section 11 (Appendix).
    - Confirmed all claims are appropriately bounded, ASCII-safe, free of mojibake, and avoid causal or incidence language.
    - Confirmed that regular text parenthesis were used for the temperature units (F and C) and that Obsidian math delimiters only used `$`.
-8. **Ran Project Harness Check**: Executed `check_project_harness.py` to verify formatting, naming conventions, and disclaimers. PASS.
-9. **Ran Unit Tests**: Verified that the full pytest suite passed cleanly (125 passed).
-10. **Logged Deterministic Memory Hook Decision**: memory updated. (This run changes the research interpretation by integrating SFFD/EMS cross-stream diagnostics and ground-cooling weather context into the primary professor-facing workload report package).
+8. **Resolved Notebook ModuleNotFoundError**:
+   - Diagnosed error where running `reviewer_reproduce_and_explore.ipynb` inside VS Code threw `ModuleNotFoundError: No module named 'src'` because the default notebook working directory is set to `notebooks/`, which does not contain the `src` folder.
+   - Modified Cell 1 in the notebook to dynamically adjust `PKG_ROOT` to the parent directory if the current working directory is the `notebooks` directory.
+   - Fixed Cell 12 and Cell 18 fallback path logic to correctly add `PKG_ROOT.parents[1]` (which evaluates to the project root `pilot_911_dv`) to the Python path when falling back.
+9. **Ran Project Harness Check**: Executed `check_project_harness.py` to verify formatting, naming conventions, and disclaimers. PASS.
+10. **Ran Unit Tests**: Verified that the full pytest suite passed cleanly (125 passed).
+11. **Logged Deterministic Memory Hook Decision**: memory updated. (This run changes the research interpretation by integrating SFFD/EMS cross-stream diagnostics and ground-cooling weather context into the primary professor-facing workload report package).

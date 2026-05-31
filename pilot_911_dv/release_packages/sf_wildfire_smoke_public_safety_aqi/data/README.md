@@ -5,6 +5,8 @@ This directory contains the processed panel dataset and metadata for the San Fra
 ## Contents
 
 - `processed/district_day_exposure_panel.csv` — The primary supervisor-district/day exposure-bin panel (4,587 observations) pooled across six historical wildfire-smoke events (2017–2021).
+- `processed/orange_sky_first_order_labels_hashed_no_text.csv` — Row-level NLP classifications (43,222 records) for the text-available subset from the v0.2 model, with all sensitive text and spatial identifiers hashed/redacted.
+- `processed/orange_sky_first_order_labels_v0_3.csv` — Full row-level panel classifications (155,341 records) from the v0.3 hybrid classifier combining NLP and dictionary fallbacks.
 - `metadata/source_references.json` — Source-data provenance, privacy status, and usage notes.
 
 ## Reproducibility Modes
@@ -22,12 +24,18 @@ No raw-data downloads are required. All regression outputs (coefficients, model 
 
 ### Mode B: Raw-Cache Rebuild
 
-To rebuild the panel from raw source caches, you need:
+To rebuild the panel from raw source caches, you can download and configure them automatically by running:
 
-1. **Socrata CAD JSON cache** (`pilot_911_dv/source_data/socrata/sf_2zdj-bwza/`) — San Francisco Police Department incident reports for 2017–2021.
-2. **EPA AQI daily ZIP archives** (`pilot_911_dv/source_data/epa_aqi/daily_aqi_by_county/`) — County-level PM2.5 AQI for San Francisco County (code 075), 2017–2021.
+```bash
+python src/download_raw_data.py
+```
 
-With raw caches in place, run:
+This script automatically downloads:
+1. **Socrata CAD JSON segments** for 2017–2024 from DataSF (saved under `source_data/socrata/sf_2zdj-bwza/`).
+2. **EPA AQI daily ZIP archives** for 2017–2024 (saved under `source_data/epa_aqi/daily_aqi_by_county/`).
+3. Optional NOAA SFO Airport weather daily summaries (saved under `source_data/noaa_weather/USW00023234/`).
+
+Once the raw cache download is complete, compile the processed panel from scratch:
 
 ```bash
 python src/build_historical_exposure_bins.py
