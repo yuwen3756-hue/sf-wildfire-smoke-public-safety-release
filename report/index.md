@@ -42,7 +42,7 @@ The guided replication and visual EDA dashboard is located at:
 | Do severe smoke days reduce reported CAD calls? | Full CAD Report Section 7 | [Notebook Section 8: Historical Panel Regression](../notebooks/reviewer_reproduce_and_explore.ipynb) | `outputs/regression_coefficients_primary.csv` |
 | Why are the four public-safety datasets not merged? | Full CAD Report Section 2.5 | [Notebook Section 5: Aggregation and Denominator Tiers](../notebooks/reviewer_reproduce_and_explore.ipynb) | — |
 | How does the hybrid NLP/dictionary pipeline work? | Full CAD Report Section 4.1 | [Notebook Section 6: Classification Taxonomy](../notebooks/reviewer_reproduce_and_explore.ipynb) | — |
-| How is the Workload Index v3 derived? | Full CAD Report Section 6.1 | [Notebook Section 7: Workload Index Reconstruction](../notebooks/reviewer_reproduce_and_explore.ipynb) | `outputs/workload_v3_fullcad_v03_by_window.csv` |
+| How is the Workload Index v3 derived? | Full CAD Report Section 6.1 | [Notebook Section 7: Workload Index Reconstruction](../notebooks/reviewer_reproduce_and_explore.ipynb) | `outputs/workload_v3_fullcad_v03_sensitivity_by_window.csv` |
 | Are results robust to weather? | Methods Section 5 | [Notebook Section 9: Robustness Checks](../notebooks/reviewer_reproduce_and_explore.ipynb) | `outputs/smoke_aqi_robustness_coefficients.csv` |
 | Is COVID driving the pattern? | Historical Panel Section 12 | [Notebook Section 9: Robustness Checks](../notebooks/reviewer_reproduce_and_explore.ipynb) | `outputs/covid_sensitivity_coefficients.csv` |
 | How was text-availability bias corrected? | Full CAD Report Sections 3-4 | [Notebook Section 6: Classification Taxonomy](../notebooks/reviewer_reproduce_and_explore.ipynb) | — |
