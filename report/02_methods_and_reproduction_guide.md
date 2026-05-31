@@ -232,7 +232,7 @@ The full analysis is reproducible through two pathways, described in detail in t
 
 1. **Processed-panel reproduction (recommended).** The packaged `data/processed/district_day_exposure_panel.csv` contains all 4,587 observations with pre-computed AQI bins, outcome counts, timing metrics, and fixed-effect identifiers. Running `src/run_smoke_aqi_panel_regression.py` reproduces every coefficient table, model summary, and diagnostic plot in [03_historical_aqi_panel_and_robustness.md](03_historical_aqi_panel_and_robustness.md). The companion Jupyter notebook (`notebooks/reviewer_reproduce_and_explore.ipynb`) provides an interactive walk-through of panel inspection, regression estimation, robustness comparison, visualization, and a full reconstructed Workload Index v3 derivation and sensitivity analysis.
 
-2. **Raw-cache rebuild.** If the source Socrata CAD JSON cache and EPA daily AQI archives are available locally, running `src/build_historical_exposure_bins.py` rebuilds the panel from scratch, after which the regression script regenerates all outputs.
+2. **Raw-cache rebuild.** Running `src/download_raw_data.py` downloads and caches the source DataSF Socrata CAD JSON and EPA daily AQI archives locally. Then running `src/build_historical_exposure_bins.py` rebuilds the panel from scratch, after which the regression script regenerates all outputs.
 
 ---
 

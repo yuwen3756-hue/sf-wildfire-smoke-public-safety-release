@@ -456,5 +456,4 @@ The leave-one-out analysis (Models 5a–5c) is particularly informative:
 
 An interactive reviewer replication suite is available to walk through the panel loading, regression estimations, robust summaries, and sensitivity analyses:
 
-- **[`notebooks/reviewer_reproduce_and_explore.ipynb`](../notebooks/reviewer_reproduce_and_explore.ipynb)** — This notebook replicates the OLS regression specifications (Models A, B2, and C), prints the data catalog and privacy audits, reconstructs the Workload Index v3 algebraic derivation, and provides interactive sensitivity analysis sliders for the workload composite index. It replaces the legacy `reproduce_smoke_aqi_panel.ipynb` redirect stub.
-
+- **[`notebooks/reviewer_reproduce_and_explore.ipynb`](../notebooks/reviewer_reproduce_and_explore.ipynb)** — This notebook replicates the OLS regression specifications (Models A, B2, and C), prints the data catalog and privacy audits, reconstructs the Workload Index v3 algebraic derivation, and provides interactive sensitivity analysis sliders for the workload composite index.

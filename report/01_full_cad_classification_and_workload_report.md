@@ -10,10 +10,10 @@
 
 | Item | Path |
 |---|---|---|
-| Main synthesis report | `report/professor_synthesis_report.md` |
+| Main synthesis report | `report/01_full_cad_classification_and_workload_report.md` |
 | Reproduction notebook | `notebooks/reviewer_reproduce_and_explore.ipynb` |
 | Main report index | `report/index.md` |
-| Methodology guide | `report/reproduction_methodology_guide.md` |
+| Methodology guide | `report/02_methods_and_reproduction_guide.md` |
 | Output manifest | `metadata/release_manifest.json` |
 
 ### Interactive Reproduction & Exploration
@@ -60,6 +60,17 @@ Coverage begins in July 2018, excluding both 2017 events and the early portion o
 
 The Use of Force dataset catalogs force incidents from December 2016 through April 2022 (approximately 8,166 rows). Each record captures force type, involved-officer information, and incident identifiers. This dataset covers all six wildfire-smoke events, including both 2017 events that are missing from the incidents and stops panels.
 
+### 2.5 Four Public-Safety Datasets Integration Roadmap
+
+To prevent severe selection bias and spatial redaction distortions, the four public-safety datasets are analyzed as **parallel daily supervisor-district panels** rather than being merged into a single database:
+
+- **CAD Closed Calls (`2zdj-bwza`)**: Captures citizen dispatch volume and operational timings. Structurally excludes geocoded DV due to spatial privacy redactions.
+- **SFPD Incident Reports (`wg3w-h783`)**: Retains geocoding for DV incidents, allowing spatial DV analysis in a parallel stream.
+- **RIPA Stop Data (`ubqf-aqzw`)**: Captures officer-initiated pedestrian and vehicle stops to evaluate proactive policing.
+- **Police Use of Force (`hrt5-562g`)**: Catalogs physical force outcomes.
+
+By keeping these panels separate, we run independent panel regressions for each stream, treating them as mutual robustness checks rather than forcing them into a single compromised panel. This architecture avoids the spatial redaction wall in the CAD dataset for DV outcomes, sidesteps sample-mismatch issues from differing temporal coverage (e.g., incidents and stops beginning in 2018), and preserves the distinct measurement properties of each data stream.
+
 ---
 
 ## 3. The Text-Only NLP Subset Limitation
@@ -102,6 +113,117 @@ The combined panel yields a total of **155,341 eligible records** in the full st
 The scale-up fundamentally reshaped the first-order class distribution. The dominant fallback class, `other_interpretable`, grew from 0.72% to 35.66% of the panel, reflecting the routine/administrative nature of the majority of missing-text CAD records. The traffic/vehicle share dropped from 45.69% to 19.44%, confirming that the text-only sample overrepresented traffic calls. Proportionally stable categories included suspicious/trespass/security and noise/disturbance. Domestic/family conflict volume increased by a factor of $6.7\times$, showing high representation in CAD fallback codes, though the overall share remained modest at 0.95%.
 
 Critically, the `unclassifiable_code_context` category--which represented 5.95% of the v0.2 sample--was fully resolved to 0.00% in v0.3, as the deterministic CAD dictionary provided unambiguous mappings for every record.
+
+### 4.1 Hybrid Classification Pipeline & Reproducibility Controls
+
+To classify the full panel of 155,341 records without incurring high API costs or non-deterministic drift, the v0.3 pipeline uses a hybrid Track 1 / Track 2 strategy:
+
+- **Track 1 (NLP Track)**: Uses DeepSeek-V4-Flash to classify text-available records ($N = 43,222$) based on versioned prompts.
+  - **Classifier Design & Prompts**: The prompt templates are defined and shipped in this release in the file **[src/classification/nlp_cache.py](../src/classification/nlp_cache.py)**.
+  - **System Prompt**:
+    ```text
+    You are an expert public-safety CAD classifier. Assign one of the following first-order classes based on the incident description: Assault / Threat / Fight; Traffic / Vehicle; Theft / Property; Alarm; Noise / Nuisance; Suspicious; Welfare / Mental Health; Weapons / Violence / Public Safety; Medical / EMS; Fire / Smoke / Hazard; Administrative; Civil Standby; Missing Person / Child Custody; Domestic / Family Conflict (Gendered DV / IPV / Conflict). If no class fits well, return 'Other'.
+    ```
+  - **User Prompt Template**:
+    ```text
+    Classify this CAD incident description into one first-order class:
+
+    INCIDENT: {record_text}
+
+    Return ONLY the class name, nothing else.
+    ```
+- **Track 2 (Dictionary Fallback)**: Uses a deterministic CAD dictionary to map records missing narrative text ($N = 112,119$) based on official CAD call-type codes.
+  - **Dictionary Location**: The dictionary file is included in this release at **[src/classification/cad_dictionary.py](../src/classification/cad_dictionary.py)**. It maps 500+ unique CAD call-type/group codes (sourced from the official DataSF [Police Call Types dataset](https://data.sfgov.org/Public-Safety/Police-Call-Types/92ue-2pfu)) to first-order categories.
+- **Uncertainty Control & Caching**: All LLM outputs are cached locally in a checked-in file (`nlp_cache.py`). Rerunning the pipeline uses the cache to prevent API-drift. Fresh API runs are treated as validation checks. The pipeline runs with any standard OpenAI-compatible access key if environment variables are set.
+- **DV Protections**: The fallback dictionary maps *only* first-order operational classes and does **not** create DV-positive labels or recover suppressed narratives for missing-text/redacted records, ensuring DV counts remain conservative.
+
+#### Design Flow & NLP Classification Pipeline
+The classification flow process is diagrammed below:
+
+```text
+[ Raw CAD Record ]
+       │
+       ▼
+┌──────────────────────────────┐
+│  Track 2: Deterministic      │
+│  cad_dictionary.py Match?    │
+└──────────────┬───────────────┘
+               │
+        ┌──────┴──────┐
+        │             │
+     [ Yes ]        [ No ]
+        │             │
+        │             ▼
+        │      ┌──────────────────────────────┐
+        │      │   Check Notes Availability:  │
+        │      │   _has_notes(row)?           │
+        │      └──────────────┬───────────────┘
+        │                     │
+        │              ┌──────┴──────┐
+        │              │             │
+        │           [ Yes ]        [ No ]
+        │              │             │
+        │              │             ▼
+        │              │      Retain Class "Other"
+        │              │
+        │              ▼
+        │      ┌──────────────────────────────┐
+        │      │   Track 1: Compute Hash:     │
+        │      │   _hash_prompt_content()     │
+        │      └──────────────┬───────────────┘
+        │                     │
+        │                     ▼
+        │      ┌──────────────────────────────┐
+        │      │     Cache File Lookup:       │
+        │      │     Check In-Memory Cache?   │
+        │      └──────────────┬───────────────┘
+        │                     │
+        │              ┌──────┴──────┐
+        │              │             │
+        │           [ Hit ]       [ Miss ]
+        │              │             │
+        │              │             ▼
+        │              │      ┌──────────────────────────────┐
+        │              │      │      API completions Call:   │
+        │              │      │      api.deepseek.com        │
+        │              │      │      (temp=0.0, max_tokens=32)│
+        │              │      └──────────────┬───────────────┘
+        │              │                     │
+        │              │                     ▼
+        │              │              Write to Cache File
+        │              │                     │
+        │              ├─────────────────────┘
+        │              │
+        ▼              ▼
+┌──────────────────────────────┐
+│ Validate Output and Parse    │
+│ Class (Taxonomy Normalization)│
+└──────────────┬───────────────┘
+               │
+               ▼
+      [ Assign Call Class ]
+```
+
+##### 1. Deterministic Pre-Pass (Track 2)
+The pipeline first attempts to match the record's `call_type` and `call_type_group` against the dictionary of 500+ operational mappings in `cad_dictionary.py`. If a match is found, it is labeled with the suffix `_dict` in metadata and bypasses the LLM to conserve API calls.
+
+##### 2. Notes Filtering and Eligibility Check
+Records that fall through the dictionary pass to the "Other" category. If they possess non-empty narrative text in `call_type_original_notes` or `call_type_final_notes`, they are eligible for Track 1 (NLP Track).
+
+##### 3. Cache Hashing & Cache-First Lookup
+To prevent LLM API non-determinism, a 16-character SHA-256 hash is computed from the concatenated system prompt, user prompt, and the static prompt version identifier (`v3.0.1`):
+$$
+Hash = \text{SHA256}(\text{SystemPrompt} + \text{UserPrompt} + \text{Version})[:16]
+$$
+The pipeline queries the loaded in-memory dictionary. If a cache hit is found, it returns the cached classification string.
+
+##### 4. Call completions and Cache Appending
+For cache misses, Cline calls the DeepSeek API endpoint `https://api.deepseek.com/v1/chat/completions` with a temperature of `0.0` (for deterministic choice) and a maximum token response limit of `32`. Once a response is successfully received, the class label is saved in the persistent JSONL cache file (`deepseek_classification_cache.jsonl`) to ensure future runs are free and deterministic.
+
+##### 5. Validation and Normalization
+The returned raw label string is normalized to verify it belongs to the 15-class taxonomy (falling back to "Other" if no match is identified).
+
+
 
 ---
 
@@ -149,6 +271,34 @@ The five-subindex decomposition under Tier B confirms this picture:
 The elevated delay subindex deserves careful interpretation. The median received-to-dispatch time in the full v0.3 panel (3.8 minutes) is far lower than the v0.2 estimate (21.3 minutes), because the v0.2 text-only filter selected for longer-duration, higher-complexity calls. Even after the full-CAD correction, however, dispatch delays within the event window show a positive subindex (+0.319), meaning that the calls present in the dataset took somewhat longer to dispatch during the smoke event. This is a dispatch-queue metric, not a call-volume metric, and the modest elevation does not translate into an overall workload surge when combined with the volume contraction.
 
 The subindex shares and the composite workload index are useful denominator-sensitivity measures: they describe how administrative records are distributed across call-type, timing, and geographic dimensions within the observed CAD stream. They do not measure underlying incidence. Absolute daily call counts, reported as simple descriptive volumes, are not subject to the compositional assumptions embedded in ratio-based subindices. Both the share-based and count-based measures point in the same direction for this event.
+
+### 6.1 Workload Index v3 Algebraic Derivation
+
+For each district-hour cell $(d,h)$, the Workload Index is reconstructed as the equally-weighted mean of five standardized subindices:
+
+1. **Volume ($V_{d,h}$)**: Raw call volume $Count_{d,h}$ normalized against baseline controls.
+2. **Complexity ($C_{d,h}$)**: Share of high-discretion calls:
+$$
+Complexity_{d,h} = \frac{\sum_{k \in \text{HighDiscretion}} Count_{d,h,k}}{Count_{d,h}}
+$$
+3. **Delay ($D_{d,h}$)**: Median received-to-dispatch queue time.
+4. **Documentation ($F_{d,h}$)**: Narrative text availability rate:
+$$
+Documentation_{d,h} = \frac{Count_{d,h,\text{has\_text}}}{Count_{d,h}}
+$$
+5. **Geographic Concentration ($G_{h}$)**: Shannon entropy of call volumes across districts:
+$$
+Geographic_{h} = -\sum_{d=1}^{D} p_{d,h} \ln(p_{d,h}) \quad \text{where } p_{d,h} = \frac{Count_{d,h}}{TotalCount_{h}}
+$$
+
+Each subindex is standardized to z-scores against seasonal non-event controls, and the composite is calculated as:
+$$
+CompositeIndex_{d,h} = \frac{Z(V_{d,h}) + Z(C_{d,h}) + Z(D_{d,h}) + Z(F_{d,h}) - Z(G_{h})}{5}
+$$
+
+*Note: The geographic concentration z-score is subtracted because higher entropy corresponds to lower concentration (more dispersed/easier workload).*
+
+**Code Paths**: Reconstructed via `pilot_911_dv/src/build_workload_v3_fullcad_v03.py` and sensitivity-tested in `build_workload_v3_fullcad_v03_sensitivity.py`.
 
 ---
 
