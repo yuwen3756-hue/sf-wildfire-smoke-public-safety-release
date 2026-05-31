@@ -8,7 +8,7 @@ This repository is a self-contained research release package containing the proc
 - `data/official_samples/`: Privacy-safe 100-row CSV previews for CAD, incidents, RIPA stops, and use-of-force datasets.
 - `data/event_window_extracts/`: Complete September 2020 Orange Sky event-window CSVs (2020-08-11 to 2020-10-15) for all four public-safety data layers, with column-level redactions applied. The CAD extract (112,845 rows, ~45 MB) is optional due to its size.
 - `notebooks/`: Interactive reproduction notebook to load the panel, visualize AQI timelines, inspect coefficients, and review robustness checks.
-- `src/`: Reusable python code for panel construction (`build_historical_exposure_bins.py`), regressions (`run_smoke_aqi_panel_regression.py`), and reviewer sample data extraction (`build_reviewer_sample_data.py`).
+- `src/`: Reusable Python code for release checks, raw-cache downloads, panel construction, regressions, report generation, plotting helpers, privacy-safe sample extraction, and classification-library inspection.
 - `report/`: Three sub-reports (Full CAD Report, Methods Guide, Historical Panel) plus a reviewer landing page (`index.md`), a source data guide (`source_data_guide.md`), and an HTML rendering of the landing page.
 - `outputs/`: Primary and robustness regression coefficient CSV files, model summaries, and manifests.
 - `plots/`: Diagnostic dot-and-whisker coefficient plots for all models.
@@ -58,6 +58,8 @@ python src/run_smoke_aqi_panel_regression.py
 ```
 This runs the primary three-bin model, the two-bin robustness check, weather-robustness models (if local NOAA data is cached), generates the regression output tables in `outputs/`, and updates the coefficient plots in `plots/`.
 
+NLP classification outputs are pre-computed and included in `data/processed/`. No LLM API calls, API keys, first-order NLP reruns, DV-label regeneration, or LLM-cache rebuilding are needed for the recommended reproduction path.
+
 To interactively explore results, start Jupyter:
 ```bash
 jupyter notebook notebooks/reviewer_reproduce_and_explore.ipynb
@@ -76,3 +78,20 @@ To verify file integrity and check schemas and SHA-256 hashes of all generated f
 python src/check_release_outputs.py
 ```
 This verifies that all expected regression coefficients, plots, and manifests are present and match their recorded specifications.
+
+On Windows PowerShell, run commands one line at a time after `cd` into the package directory. If using `cmd.exe` chaining, use `cmd /c "cd /d <package-path> && python src/check_release_outputs.py"`.
+
+## Source Script Inventory
+
+| Script | Role |
+|---|---|
+| `src/check_release_outputs.py` | Validates required/optional files and privacy-sensitive column rules. |
+| `src/download_raw_data.py` | Optional raw-cache downloader for EPA AQI, DataSF CAD segments, and NOAA weather. |
+| `src/build_historical_exposure_bins.py` | Rebuilds the district-day exposure panel from cached raw sources. |
+| `src/run_smoke_aqi_panel_regression.py` | Reproduces primary and robustness regression outputs and plots. |
+| `src/build_reviewer_sample_data.py` | Builds privacy-safe reviewer sample and event-window extracts from cached raw sources. |
+| `src/generate_report_html.py` | Regenerates `report/index.html` from `report/index.md`. |
+| `src/generate_visual_report_assets.py` | Regenerates selected visual report assets. |
+| `src/run_covid_sensitivity.py` | Reproduces COVID-period sensitivity outputs. |
+| `src/classification/*.py` | Classification taxonomy, deterministic dictionary, cache, and validation helpers for inspecting pre-computed label logic. These are not needed for LLM reruns in Mode A. |
+| `src/smoke_aqi/*.py` | Shared panel-building, source-registry, plotting, privacy, and regression utilities. |

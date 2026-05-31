@@ -1,7 +1,7 @@
 ﻿{
     "package":  "sf_wildfire_smoke_public_safety_aqi",
-    "version":  "1.4.5",
-    "regenerated_at":  "2026-05-31T09:48:24.6853318Z",
+    "version":  "1.4.6",
+    "regenerated_at":  "2026-05-31T10:22:41.7327120Z",
     "strategy":  "metadata/release_manifest.json excludes itself to avoid recursive hashing",
     "files":  [
                   {
@@ -197,6 +197,24 @@
                       "sha256":  "a98506de536d6d2851037ca0edfae11d0d610073faacccca2c19d0720f8aa17e"
                   },
                   {
+                      "path":  "outputs/workload_v3_fullcad_v03_by_window.csv",
+                      "size_bytes":  807,
+                      "size_mb":  0.001,
+                      "sha256":  "f6ee37137bb2f8490162ec2afc7a0a55ae0d8d7c77cde3e72b16ee5b58ccb070"
+                  },
+                  {
+                      "path":  "outputs/workload_v3_fullcad_v03_robust_by_window.csv",
+                      "size_bytes":  596,
+                      "size_mb":  0.001,
+                      "sha256":  "eb5d039d383f1e4a4a88c4b83887a14fbdf2651c41fe315aafffca14e3e80e8f"
+                  },
+                  {
+                      "path":  "outputs/workload_v3_fullcad_v03_sensitivity_by_window.csv",
+                      "size_bytes":  2715,
+                      "size_mb":  0.003,
+                      "sha256":  "20b6e7da1be5dc6fe259cd1f0956fd89c7ccfba1f30361fcb17ebda90bf0faae"
+                  },
+                  {
                       "path":  "plots/.gitkeep",
                       "size_bytes":  0,
                       "size_mb":  0,
@@ -354,9 +372,9 @@
                   },
                   {
                       "path":  "README.md",
-                      "size_bytes":  4357,
-                      "size_mb":  0.004,
-                      "sha256":  "e8207bfcc131af17342715c83b126c348651971848c4770336767bb19f66fb11"
+                      "size_bytes":  5989,
+                      "size_mb":  0.006,
+                      "sha256":  "1c3bbbf241205b219eef143b0b178a569f367eacf638bdb9404c759a500e4c9c"
                   },
                   {
                       "path":  "report/01_full_cad_classification_and_workload_report.md",
@@ -380,13 +398,13 @@
                       "path":  "report/index.html",
                       "size_bytes":  17090,
                       "size_mb":  0.016,
-                      "sha256":  "96ff07ad25be377ebb768442459f9024baf8114b3185ca51ea8f97b66ebafe53"
+                      "sha256":  "a905491d7d125e475907269ac729c92ed2fce39ded8b2a717d7a5fc5f6eca7e1"
                   },
                   {
                       "path":  "report/index.md",
-                      "size_bytes":  7114,
+                      "size_bytes":  7126,
                       "size_mb":  0.007,
-                      "sha256":  "b42250f680773786375bc7f4e0dbf45494c3ede78fb65ae4248813dec1220e6e"
+                      "sha256":  "093a7c447e4e5a51dd2008a61cb16c9d5f23e3ce23b69d954e043794eff1af8b"
                   },
                   {
                       "path":  "report/source_data_guide.md",
@@ -414,9 +432,9 @@
                   },
                   {
                       "path":  "src/check_release_outputs.py",
-                      "size_bytes":  13955,
-                      "size_mb":  0.013,
-                      "sha256":  "ee418f21570fa5974f4d9bd25d4a2a20f020618fd8f90cd11e5c9c224d03d263"
+                      "size_bytes":  14318,
+                      "size_mb":  0.014,
+                      "sha256":  "1fb8602fdc9594d4e92ba195fd499fd8cb550fe83aba6ccba1ba9cdfb49166cf"
                   },
                   {
                       "path":  "src/classification/__init__.py",
@@ -533,5 +551,5 @@
                       "sha256":  "12199609a75d228ce2ab194e2b096a3813b9800c089d97225dd4a9396e64dd9a"
                   }
               ],
-    "updated_at":  "2026-05-31T05:48:24-04:00"
+    "updated_at":  "2026-05-31T06:22:41-04:00"
 }
