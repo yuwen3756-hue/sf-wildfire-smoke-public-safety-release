@@ -1,5 +1,5 @@
 {
-  "version": "v1.4.1",
+  "version": "v1.4.2",
   "created_at": "2026-05-31T00:00:00Z",
   "description": "Current report inventory after removing legacy compatibility stubs.",
   "reports": [
@@ -7,6 +7,11 @@
       "path": "report/index.md",
       "label": "Reviewer Landing Page",
       "description": "Navigation page linking reports, notebook, outputs, and verification steps."
+    },
+    {
+      "path": "report/report_overview_diagram.html",
+      "label": "Report Overview Diagram",
+      "description": "Standalone visual HTML overview of the data streams, classification architecture, main findings, limitations, and next directions."
     },
     {
       "path": "report/01_full_cad_classification_and_workload_report.md",
