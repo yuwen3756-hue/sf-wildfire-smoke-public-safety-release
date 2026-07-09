@@ -1,1 +1,0 @@
-Run the brainstorm script with deepseek/deepseek-v4-pro and openrouter/owl-alpha, compile the raw outputs, and write the comprehensive blue_team_report.md outlining mitigations and testing strategies.

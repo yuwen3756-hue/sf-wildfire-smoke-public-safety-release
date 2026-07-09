@@ -3,7 +3,24 @@
 api_key.txt
 *.key
 .env.*
+.secrets/
+*.dpapi
 .venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+.pytest_tmp*/
+.runtime/
+.obsidian/workspace*.json
+.obsidian/graph.json
+Literature Reviews/
+Coworker_Communication/
+Coworker_Communication-20260629T140042Z-3-001/
+pilot_911_dv/scratch/
+pilot_911_dv/**/__pycache__/
+pilot_911_dv/**/*.pyc
+pilot_911_dv/**/.pytest_cache/
+pilot_911_dv/**/.ipynb_checkpoints/
+pilot_911_dv/session_observability/private_archive/
+pilot_911_dv/agent_runs/*
+!pilot_911_dv/agent_runs/README.md
